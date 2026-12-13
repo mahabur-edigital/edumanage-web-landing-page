@@ -1,16 +1,16 @@
 import { useEffect } from 'react'
 import { BellRing, Check, Clock3, LockKeyhole, ShieldCheck, Smartphone } from 'lucide-react'
-import BlogFooter from '../components/BlogFooter'
 import BlogHeader from '../components/BlogHeader'
+import Footer from '../components/Footer'
 import PricingCalculator from '../components/PricingCalculator'
 import { paidAccess } from '../data/pricing'
 
 function PricingPage() {
   useEffect(() => {
-    document.title = 'Pricing | Rafsplaza School ERP'
+    document.title = 'Pricing | IEMS School ERP'
     document.querySelector('meta[name="description"]')?.setAttribute(
       'content',
-      'View every Rafsplaza School ERP plan price, compare per-user terms, estimate GST, and explore the unlimited-user Prime Plan.',
+      'View every IEMS School ERP plan price, compare per-user terms, estimate GST, and explore the unlimited-user Prime Plan.',
     )
   }, [])
 
@@ -22,7 +22,7 @@ function PricingPage() {
           <div className="container commerce-hero-inner">
             <span className="section-kicker">PRICING</span>
             <h1>Clear pricing for every school.<br /><span>Flexible plans that fit.</span></h1>
-            <p>Every paid plan includes access to the Rafsplaza school platform, mobile experiences, and notifications for connected school workflows.</p>
+            <p>Every paid plan includes access to the IEMS school platform, mobile experiences, and notifications for connected school workflows.</p>
             <div className="commerce-hero-points"><span><Check size={14} /> All listed Pro modules</span><span><Smartphone size={14} /> Web & supported mobile access</span><span><BellRing size={14} /> School notifications</span></div>
           </div>
         </section>
@@ -35,7 +35,7 @@ function PricingPage() {
             <PricingCalculator />
 
             <div className="payment-support-notes">
-              <div className="trial-payment-note"><Clock3 size={17} /><div><b>Try the full platform free for 7 days</b><span>Web and supported mobile app access, including all Pro features. After the trial, users can still sign in, but paid access is required to view school data and use features. Trial activation is arranged by the Rafsplaza team.</span><a href="/contact?purpose=trial">Request a free trial <span aria-hidden="true">→</span></a></div></div>
+              <div className="trial-payment-note"><Clock3 size={17} /><div><b>Try the full platform free for 7 days</b><span>Web and supported mobile app access, including all Pro features. After the trial, users can still sign in, but paid access is required to view school data and use features. Trial activation is arranged by the IEMS team.</span><a href="/contact?purpose=trial">Request a free trial <span aria-hidden="true">→</span></a></div></div>
               <div className="payment-security-note"><LockKeyhole size={15} /> No online payment is collected on this site. Our team will contact you about invoicing and payment arrangements.</div>
             </div>
 
@@ -61,7 +61,7 @@ function PricingPage() {
           </div>
         </section>
       </main>
-      <BlogFooter />
+      <Footer />
     </div>
   )
 }

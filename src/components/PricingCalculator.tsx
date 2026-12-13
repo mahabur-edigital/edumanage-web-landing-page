@@ -166,7 +166,7 @@ function PricingCalculator() {
           )}
         </div>
       </div>
-      <p className="pricing-calculator-disclaimer">No online payment is collected here. Final eligibility and invoice are confirmed by the Rafsplaza team.</p>
+      <p className="pricing-calculator-disclaimer">No online payment is collected here. Final eligibility and invoice are confirmed by the IEMS team.</p>
     </section>
   )
 }

@@ -1,23 +1,30 @@
-import { BookOpenCheck, Layers3, ShieldCheck, Sparkles } from 'lucide-react'
+import trustClarity from '../assets/trust-clarity.png'
+import trustConnected from '../assets/trust-connected.png'
+import trustGrowth from '../assets/trust-growth.png'
+import trustSchoolLife from '../assets/trust-school-life.png'
 
 const principles = [
   {
-    icon: Layers3,
+    icon: trustConnected,
+    tone: 'blue',
     title: 'Connected by design',
     text: 'Bring everyday school operations together in one coordinated workspace.',
   },
   {
-    icon: ShieldCheck,
+    icon: trustClarity,
+    tone: 'orange',
     title: 'Clarity you can act on',
     text: 'Keep important information organized, visible, and easy to understand.',
   },
   {
-    icon: BookOpenCheck,
+    icon: trustSchoolLife,
+    tone: 'green',
     title: 'Made for school life',
     text: 'Purposeful tools for administrators, educators, students, and families.',
   },
   {
-    icon: Sparkles,
+    icon: trustGrowth,
+    tone: 'yellow',
     title: 'Room to grow',
     text: 'A flexible foundation that can support your school as it evolves.',
   },
@@ -35,9 +42,9 @@ function TrustSection() {
           <p>School administration is complex. IEMS brings daily workflows into one clear, connected workspace.</p>
         </div>
         <div className="trust-grid">
-          {principles.map(({ icon: Icon, title, text }, index) => (
-            <article className="trust-item" key={title}>
-              <div className={`trust-icon trust-icon-${index + 1}`}><Icon size={21} strokeWidth={1.8} /></div>
+          {principles.map(({ icon, tone, title, text }, index) => (
+            <article className={`trust-item trust-tone-${tone}`} key={title}>
+              <img className="trust-icon" src={icon} alt="" aria-hidden="true" />
               <span className="trust-index" aria-hidden="true">0{index + 1}</span>
               <h3>{title}</h3>
               <p>{text}</p>

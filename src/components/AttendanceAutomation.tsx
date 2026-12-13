@@ -1,49 +1,97 @@
+import attendanceVisual from '../assets/attendance-automation-visual.png'
 import {
-  ArrowRight, BadgeCheck, Check, ChevronRight, CreditCard, Fingerprint,
-  Radio, ShieldCheck, Smartphone, Wifi,
+  BadgeCheck, BellRing, ClipboardCheck, CreditCard, Fingerprint, QrCode, ScanFace, ShieldCheck, Wallet,
 } from 'lucide-react'
 
-const recentEntries = [
-  { name: 'Aarav Sharma', className: 'Class X · Section A', time: '08:04 AM', method: 'Biometric', initials: 'AS', tone: 'entry-blue' },
-  { name: 'Kavya Iyer', className: 'Class VIII · Section A', time: '08:06 AM', method: 'ID card', initials: 'KI', tone: 'entry-orange' },
-  { name: 'Devendra Patel', className: 'Class XII · Science', time: '08:09 AM', method: 'Biometric', initials: 'DP', tone: 'entry-lilac' },
+const attendanceMethods = [
+  {
+    icon: Fingerprint,
+    tone: 'method-fingerprint',
+    title: 'Fingerprint Attendance',
+    description: 'Scan a registered fingerprint for quick, reliable check-in.',
+  },
+  {
+    icon: ScanFace,
+    tone: 'method-face',
+    title: 'Face Recognition Attendance',
+    description: 'Contactless face scan for instant student check-in.',
+  },
+  {
+    icon: CreditCard,
+    tone: 'method-card',
+    title: 'School ID Card Tap (RFID)',
+    description: 'Tap-and-go attendance using contactless smart cards.',
+  },
+  {
+    icon: QrCode,
+    tone: 'method-qr',
+    title: 'QR Code on Student ID Card',
+    description: 'Scan the unique QR code printed on the back of each student card.',
+  },
+]
+
+const automatedUpdates = [
+  {
+    icon: BellRing,
+    tone: 'update-blue',
+    title: 'Entry and exit alerts',
+    description: 'Send an automatic mobile notification when a student’s arrival or departure is recorded.',
+  },
+  {
+    icon: ClipboardCheck,
+    tone: 'update-orange',
+    title: 'Task assignment updates',
+    description: 'Notify staff on mobile when a task is assigned to them, so they can follow up promptly.',
+  },
+  {
+    icon: Wallet,
+    tone: 'update-green',
+    title: 'Fee alerts and UPI payments',
+    description: 'Notify families when a fee is generated or payment is received, and collect fees through UPI.',
+  },
 ]
 
 function AttendanceAutomation() {
   return (
     <section className="attendance-section section-pad" id="attendance">
-      <div className="container attendance-layout">
-        <div className="attendance-copy">
-          <span className="section-kicker">Attendance that keeps up</span>
-          <h2>From a quick scan to a clear school record. <span>Automatically.</span></h2>
-          <p>Students can check in using a biometric device or their school ID card. Attendance entries flow into the school’s attendance view—without a teacher needing to mark every check-in manually.</p>
-          <div className="attendance-methods">
-            <article><span className="method-icon method-fingerprint"><Fingerprint size={19} /></span><div><b>Biometric check-in</b><small>Identify a registered student at the attendance device.</small></div><BadgeCheck size={16} /></article>
-            <article><span className="method-icon method-card"><CreditCard size={19} /></span><div><b>School ID card tap</b><small>Record a check-in when a student taps their assigned card.</small></div><BadgeCheck size={16} /></article>
-          </div>
-          <div className="attendance-reassurance"><ShieldCheck size={15} /> Attendance records appear in the student and school views.</div>
-          <a className="text-link" href="#demo">Ask us about attendance devices <span aria-hidden="true">→</span></a>
-        </div>
-        <div className="attendance-visual">
-          <div className="attendance-glow" />
-          <div className="attendance-device">
-            <div className="device-top"><span className="device-brand"><span /> SCHOOL ACCESS</span><Wifi size={14} /></div>
-            <div className="device-display">
-              <span className="device-live"><i /> READY TO SCAN</span>
-              <div className="device-sensor"><Fingerprint size={48} strokeWidth={1.35} /></div>
-              <b>Biometric or ID card</b>
-              <span>Tap or scan to mark attendance</span>
+      <div className="container">
+        <div className="attendance-layout">
+          <div className="attendance-copy">
+            <span className="section-kicker">Attendance that keeps up</span>
+            <h2>From a quick scan to a clear school record. <span>Automatically.</span></h2>
+            <p>Students can check in with fingerprint scanning, face recognition, RFID card taps, or the QR code printed on the back of their student card. Each entry flows directly into the school system, keeping records current without manual data entry.</p>
+            <div className="attendance-methods">
+              {attendanceMethods.map(({ icon: Icon, tone, title, description }) => (
+                <article key={title}>
+                  <span className={`method-icon ${tone}`}><Icon size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+                  <div><b>{title}</b><small>{description}</small></div>
+                  <BadgeCheck size={17} aria-hidden="true" />
+                </article>
+              ))}
             </div>
-            <div className="device-card-reader"><span className="reader-wave"><Radio size={19} /></span><div><b>Card reader</b><small>Contactless ID enabled</small></div><CreditCard size={18} /></div>
-            <div className="device-foot"><span><i /> Device connected</span><span>Campus entrance</span></div>
+            <div className="attendance-reassurance"><ShieldCheck size={15} aria-hidden="true" /> Attendance records appear instantly in student and school views.</div>
+            <a className="text-link" href="#demo">Ask us about attendance devices <span aria-hidden="true">→</span></a>
           </div>
-          <div className="attendance-flow-arrow"><ArrowRight size={19} /></div>
-          <div className="attendance-feed">
-            <div className="feed-heading"><div><b>Attendance feed</b><small>Today · October 21</small></div><span className="feed-live"><i /> LIVE</span></div>
-            {recentEntries.map((entry) => <div className="feed-entry" key={entry.name}><span className={`entry-avatar ${entry.tone}`}>{entry.initials}</span><span className="entry-person"><b>{entry.name}</b><small>{entry.className}</small></span><span className="entry-check"><Check size={11} /></span><span className="entry-meta"><b>{entry.time}</b><small>{entry.method}</small></span></div>)}
-            <div className="feed-record-link"><span><Smartphone size={13} /> Student record updated</span><ChevronRight size={14} /></div>
+          <figure className="attendance-visual">
+            <img
+              src={attendanceVisual}
+              alt="Illustration of face recognition, fingerprint, RFID card, and QR code attendance in a live school attendance feed."
+            />
+          </figure>
+        </div>
+        <div className="attendance-updates">
+          <div className="attendance-updates-heading">
+            <span className="section-kicker">More than attendance</span>
+            <h3>Important updates, sent straight to mobile.</h3>
           </div>
-          <div className="attendance-sample-caption">Illustrative device and sample attendance entries</div>
+          <div className="attendance-updates-grid">
+            {automatedUpdates.map(({ icon: Icon, tone, title, description }) => (
+              <article className="attendance-update-card" key={title}>
+                <span className={`attendance-update-icon ${tone}`}><Icon size={19} aria-hidden="true" /></span>
+                <div><h4>{title}</h4><p>{description}</p></div>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

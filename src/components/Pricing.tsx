@@ -55,7 +55,7 @@ function Pricing() {
             <span>7-DAY FULL-ACCESS TRIAL</span>
             <h3>Try every Pro feature, free for one week.</h3>
             <p>Available to schools, colleges, universities, and institutes. Explore the web platform and mobile app with all features during your 7-day trial.</p>
-            <small>After the trial, a paid plan is needed to access school data and features. Users can still sign in. Trial activation and expiry require account setup by the Rafsplaza team.</small>
+            <small>After the trial, a paid plan is needed to access school data and features. Users can still sign in. Trial activation and expiry require account setup by the IEMS team.</small>
           </div>
           <a className="button button-primary trial-button" href="/contact?purpose=trial">Request your free trial <ArrowRight size={15} /></a>
           <span className="trial-phone-icon"><Smartphone size={21} /></span>

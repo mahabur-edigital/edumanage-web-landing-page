@@ -31,7 +31,7 @@ function Hero() {
           <img
             className="hero-device-image"
             src={heroDevices}
-            alt="Rafsplaza school dashboard displayed on a desktop monitor, laptop, tablet, and phone."
+            alt="IEMS school dashboard displayed on a desktop monitor, laptop, tablet, and phone."
           />
         </div>
       </div>

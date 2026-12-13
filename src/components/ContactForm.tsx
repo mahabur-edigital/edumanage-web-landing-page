@@ -1,8 +1,13 @@
 import { useState, type FormEvent } from 'react'
-import { ArrowRight, CheckCircle2, Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import emailjs from '@emailjs/browser'
+import contactEmailIcon from '../assets/contact-3d-email.png'
+import contactLocationIcon from '../assets/contact-3d-location.png'
+import contactPhoneIcon from '../assets/contact-3d-phone.png'
+import contactIllustration from '../assets/contact-3d-school.png'
 import { defaultPublicSiteSettings } from '../data/siteSettings'
 import { calculatePrice, formatPricePaise, GST_RATE_PERCENT, MAX_USER_COUNT, pricingTerms, primePlan } from '../data/pricing'
+import iemsLogo from '../assets/iems-logo.png'
 
 type FormField = 'institutionType' | 'name' | 'school' | 'email' | 'phone' | 'studentCount' | 'message'
 
@@ -84,7 +89,7 @@ function ContactForm() {
 
     if (!serviceId || !templateId || !publicKey) {
       setSubmissionStatus('error')
-      setSubmissionMessage('The contact form is not connected yet. Please contact the Rafsplaza team directly while EmailJS setup is completed.')
+      setSubmissionMessage('The contact form is not connected yet. Please contact the IEMS team directly while EmailJS setup is completed.')
       return
     }
 
@@ -111,11 +116,11 @@ function ContactForm() {
         message: String(data.get('message') ?? ''),
       }, { publicKey })
       setSubmissionStatus('success')
-      setSubmissionMessage('Your message was sent to the Rafsplaza team. We’ll follow up using the contact details you provided.')
+      setSubmissionMessage('Your message was sent to the IEMS team. We’ll follow up using the contact details you provided.')
       form.reset()
     } catch (error) {
       setSubmissionStatus('error')
-      setSubmissionMessage(error instanceof Error ? `We couldn't send your message: ${error.message}` : 'We couldn’t send your message. Please try again or contact the Rafsplaza team directly.')
+      setSubmissionMessage(error instanceof Error ? `We couldn't send your message: ${error.message}` : 'We couldn’t send your message. Please try again or contact the IEMS team directly.')
     }
   }
 
@@ -127,14 +132,19 @@ function ContactForm() {
           <h2>Tell us what your institution <span>needs.</span></h2>
           <p>Whether you’re exploring a demo, a 7-day trial, or a school-wide rollout, share a few details and our team can follow up.</p>
           <div className="contact-details">
-            <div><span><Mail size={17} /></span><div><small>Email</small><b><a href={`mailto:${defaultPublicSiteSettings.supportEmail}`}>{defaultPublicSiteSettings.supportEmail}</a></b></div></div>
-            <div><span><Phone size={17} /></span><div><small>Phone</small><b><a href={`tel:${defaultPublicSiteSettings.supportPhone.replace(/\s/g, '')}`}>{defaultPublicSiteSettings.supportPhone}</a></b></div></div>
-            <div><span><MapPin size={17} /></span><div><small>Office address</small><b>{defaultPublicSiteSettings.businessAddress}</b></div></div>
+            <div><span><img src={contactEmailIcon} alt="" /></span><div><small>Email</small><b><a href={`mailto:${defaultPublicSiteSettings.supportEmail}`}>{defaultPublicSiteSettings.supportEmail}</a></b></div></div>
+            <div><span><img src={contactPhoneIcon} alt="" /></span><div><small>Phone</small><b><a href={`tel:${defaultPublicSiteSettings.supportPhone.replace(/\s/g, '')}`}>{defaultPublicSiteSettings.supportPhone}</a></b></div></div>
+            <div><span><img src={contactLocationIcon} alt="" /></span><div><small>Office address</small><b>{defaultPublicSiteSettings.businessAddress}</b></div></div>
           </div>
-          <div className="contact-note">Rafsplaza · School management for schools, colleges, universities, and institutes.</div>
+          <div className="contact-note"><img src={iemsLogo} alt="IEMS" /><span>Indian Education Management System for schools, colleges, universities, and institutes.</span></div>
+          <img
+            className="contact-illustration"
+            src={contactIllustration}
+            alt="3D illustration of a school, support team, and checklist"
+          />
         </div>
         <div className="contact-card">
-          <div className="contact-card-heading"><div><span className="section-kicker">CONTACT RAFSPLAZA</span><h3>How can we help?</h3></div><span className="form-mark"><ArrowRight size={19} /></span></div>
+          <div className="contact-card-heading"><div><span className="section-kicker">CONTACT IEMS</span><h3>How can we help?</h3></div><span className="form-mark"><ArrowRight size={19} /></span></div>
           {submissionStatus !== 'idle' && <div className={`form-feedback form-feedback-${submissionStatus}`} role={submissionStatus === 'sending' ? 'status' : submissionStatus === 'error' ? 'alert' : 'status'}>{submissionStatus === 'success' && <CheckCircle2 size={18} />}<span>{submissionStatus === 'sending' ? 'Sending your message…' : submissionMessage}</span></div>}
           {requestedPlan && (
             <div className="selected-plan-summary" aria-label="Selected plan">

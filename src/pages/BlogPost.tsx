@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { ArrowLeft, ArrowRight, Clock3 } from 'lucide-react'
-import BlogFooter from '../components/BlogFooter'
 import BlogHeader from '../components/BlogHeader'
+import Footer from '../components/Footer'
 import { blogPosts } from '../data/blogPosts'
 
 interface BlogPostProps {
@@ -12,9 +12,9 @@ function BlogPost({ slug }: BlogPostProps) {
   const post = blogPosts.find((article) => article.slug === slug)
 
   useEffect(() => {
-    document.title = post ? `${post.title} | Rafsplaza` : 'Article not found | Rafsplaza'
+    document.title = post ? `${post.title} | IEMS` : 'Article not found | IEMS'
     const description = document.querySelector('meta[name="description"]')
-    description?.setAttribute('content', post?.excerpt ?? 'Explore school management guides and product insights from Rafsplaza.')
+    description?.setAttribute('content', post?.excerpt ?? 'Explore school management guides and product insights from IEMS.')
   }, [post])
 
   if (!post) {
@@ -27,7 +27,7 @@ function BlogPost({ slug }: BlogPostProps) {
           <p>The link may have changed. Browse the journal for more school ERP guides.</p>
           <a href="/blog" className="button button-primary">Back to the journal <ArrowRight size={15} /></a>
         </main>
-        <BlogFooter />
+        <Footer />
       </div>
     )
   }
@@ -42,7 +42,7 @@ function BlogPost({ slug }: BlogPostProps) {
             <span className="article-category">{post.category}</span>
             <h1>{post.title}</h1>
             <p>{post.excerpt}</p>
-            <div className="article-meta"><span>Rafsplaza editorial</span><span><Clock3 size={13} /> {post.readTime}</span></div>
+            <div className="article-meta"><span>IEMS editorial</span><span><Clock3 size={13} /> {post.readTime}</span></div>
           </div>
           <div className={`article-cover-art article-art-${post.icon}`} aria-hidden="true"><div className="article-art-card"><span /><span /><span /><i>✓</i></div></div>
         </div>
@@ -63,12 +63,12 @@ function BlogPost({ slug }: BlogPostProps) {
               <span className="section-kicker">IN THIS ARTICLE</span>
               {post.sections.map((section, index) => <a href={`#article-section-${index}`} key={section.heading}>{section.heading}</a>)}
             </div>
-            <div className="article-sidebar-card"><span className="section-kicker">Explore Rafsplaza</span><h2>See the workflows behind the guide.</h2><p>Browse the sample product screens and learn how the platform can fit your school.</p><a className="button button-primary button-full" href="/#product">Explore the platform <ArrowRight size={14} /></a></div>
+            <div className="article-sidebar-card"><span className="section-kicker">Explore IEMS</span><h2>See the workflows behind the guide.</h2><p>Browse the sample product screens and learn how the platform can fit your school.</p><a className="button button-primary button-full" href="/#product">Explore the platform <ArrowRight size={14} /></a></div>
             <div className="article-related"><span className="section-kicker">More from the journal</span>{blogPosts.filter((article) => article.slug !== post.slug).slice(0, 3).map((article) => <a href={`/blog/${article.slug}`} key={article.slug}>{article.title}<ArrowRight size={13} /></a>)}</div>
           </aside>
         </div>
       </main>
-      <BlogFooter />
+      <Footer />
     </div>
   )
 }

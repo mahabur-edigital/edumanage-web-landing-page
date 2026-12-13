@@ -4,6 +4,7 @@ import ContactForm from '../components/ContactForm'
 import DashboardPreview from '../components/DashboardPreview'
 import FAQ from '../components/FAQ'
 import Features from '../components/Features'
+import FeeManagement from '../components/FeeManagement'
 import FinalCTA from '../components/FinalCTA'
 import Footer from '../components/Footer'
 import Hero from '../components/Hero'
@@ -34,6 +35,7 @@ function Home() {
           </div>
         </section>
         <AttendanceAutomation />
+        <FeeManagement />
         <MobileAppPreview />
         <Benefits />
         <HowItWorks />

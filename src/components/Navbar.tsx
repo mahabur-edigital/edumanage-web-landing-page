@@ -21,7 +21,7 @@ function Navbar() {
     <header className="site-header">
       <nav className="navbar container" aria-label="Main navigation">
         <a className="brand" href="#home" onClick={closeMenu} aria-label="IEMS home">
-          <img src={logo} alt="IEMS — Indian Education Management Solution" />
+          <img src={logo} alt="IEMS — Indian Education Management System" />
         </a>
         <button
           className="menu-toggle"

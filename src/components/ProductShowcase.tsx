@@ -1,13 +1,23 @@
 import { useState, type ReactNode } from 'react'
+import iemsLogo from '../assets/iems-logo.png'
+import academicsScreenshot from '../assets/iems-academics-management-overview.png'
+import dashboardScreenshot from '../assets/modern-school-management-dashboard.png'
+import loginScreenshot from '../assets/iems-login-page-reference.png'
+import studentDirectoryScreenshot from '../assets/iems-student-directory.png'
+import studentProfileAttendanceCalendar from '../assets/student-profile-attendance-calendar.png'
+import studentProfileAttendanceSummary from '../assets/student-profile-attendance-summary.png'
 import {
-  ArrowDownToLine, ArrowLeft, ArrowRight, Bell, BookOpen, CalendarDays,
-  Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, CircleHelp,
-  ClipboardList, CreditCard, Ellipsis, GraduationCap, LayoutDashboard, LockKeyhole,
-  MoreHorizontal, Pencil, Search, Settings, ShieldCheck, SlidersHorizontal,
-  Sparkles, UserRound, UsersRound, Wallet,
+  Activity, ArrowDownToLine, ArrowLeft, ArrowRight, Bell, BookOpen, BriefcaseBusiness,
+  Building2, CalendarDays, Check, CheckCircle2, ChevronDown, ChevronLeft,
+  ChevronRight, CircleHelp, ClipboardList, CloudUpload, Code2, Ellipsis,
+  EyeOff, Fingerprint, GraduationCap, KeyRound, Lightbulb,
+  LayoutDashboard, LockKeyhole, Mail, MoreHorizontal, Pencil, Search, Settings,
+  MessageCircleMore, ShieldCheck, SlidersHorizontal, Sparkles, UserRound, UsersRound,
+  Wallet,
 } from 'lucide-react'
 
 type ProductView = 'dashboard' | 'students' | 'profile' | 'payroll' | 'academics' | 'login'
+type StudentProfileDesign = 'calendar' | 'summary'
 
 const productViews: { id: ProductView; label: string }[] = [
   { id: 'dashboard', label: 'Dashboard' },
@@ -36,12 +46,42 @@ const payrollRows = [
 
 function ProductShowcase() {
   const [activeView, setActiveView] = useState<ProductView>('dashboard')
+  const [studentProfileDesign, setStudentProfileDesign] = useState<StudentProfileDesign>('calendar')
+  const showcaseScreenshot = activeView === 'dashboard'
+    ? dashboardScreenshot
+    : activeView === 'academics'
+      ? academicsScreenshot
+      : activeView === 'students'
+        ? studentDirectoryScreenshot
+        : activeView === 'profile'
+          ? studentProfileDesign === 'calendar'
+            ? studentProfileAttendanceCalendar
+            : studentProfileAttendanceSummary
+          : activeView === 'login'
+            ? loginScreenshot
+            : null
+  const showcaseScreenshotAlt = activeView === 'academics'
+    ? 'IEMS academics management overview showing setup progress for school year, boards, classes and sections, subject catalogue, session summary and the academic workflow'
+    : activeView === 'profile'
+      ? studentProfileDesign === 'calendar'
+        ? 'Student profile for Priya Patel showing student details and the attendance calendar'
+        : 'Student profile for Priya Patel showing attendance and performance summary with a calendar tracker'
+      : activeView === 'login'
+        ? 'IEMS Institute Sign In page with the credential form and school management illustration'
+        : activeView === 'students'
+          ? 'IEMS student directory showing student names, admission and roll numbers, class and section, contacts, guardian details, status and consent'
+          : 'IEMS school management dashboard with matching sidebar, student and staff totals, fee summaries, income charts and school activity'
+  const screenshotClass = activeView === 'login'
+    ? ' product-login-image'
+    : activeView === 'profile' && studentProfileDesign === 'calendar'
+      ? ' product-profile-chrome-image'
+      : ''
 
   return (
     <section className="showcase-section section-pad" id="product">
       <div className="container product-tour">
         <div className="product-tour-heading">
-          <span className="section-kicker">A look inside Rafsplaza</span>
+          <span className="section-kicker">A look inside IEMS</span>
           <h2>Real school workflows.<br /><span>One familiar workspace.</span></h2>
           <p>Explore sample screens inspired by the day-to-day tools school teams use—from student records to payroll and academics.</p>
         </div>
@@ -58,28 +98,54 @@ function ProductShowcase() {
             </button>
           ))}
         </div>
-        <div className="product-browser">
+        {activeView === 'profile' && (
+          <div className="product-tour-controls student-profile-controls" aria-label="Choose a student profile preview">
+            <button
+              className={`product-tour-tab${studentProfileDesign === 'calendar' ? ' is-active' : ''}`}
+              type="button"
+              aria-pressed={studentProfileDesign === 'calendar'}
+              onClick={() => setStudentProfileDesign('calendar')}
+            >
+              Attendance calendar
+            </button>
+            <button
+              className={`product-tour-tab${studentProfileDesign === 'summary' ? ' is-active' : ''}`}
+              type="button"
+              aria-pressed={studentProfileDesign === 'summary'}
+              onClick={() => setStudentProfileDesign('summary')}
+            >
+              Attendance summary
+            </button>
+          </div>
+        )}
+        <div className={`product-browser${activeView === 'login' ? ' product-browser-fit' : ''}`}>
           <div className="browser-chrome" aria-hidden="true">
             <span className="browser-dot" /><span className="browser-dot" /><span className="browser-dot" />
-            <span className="browser-address">school.rafsplaza.com / {activeView === 'login' ? 'login' : activeView}</span>
+            <span className="browser-address">school.iems.app / {activeView === 'login' ? 'login' : activeView}</span>
             <span className="browser-lock"><LockKeyhole size={11} /> Secure workspace</span>
           </div>
-          {activeView === 'login' ? <LoginMock /> : (
-            <div className="erp-screen">
-              <ProductSidebar activeView={activeView} onNavigate={setActiveView} />
-              <div className="erp-main">
-                <ProductTopbar />
-                <div className="erp-page-content">
-                  {activeView === 'dashboard' && <DashboardMock />}
-                  {activeView === 'students' && <StudentDirectoryMock onSelect={() => setActiveView('profile')} />}
-                  {activeView === 'profile' && <StudentProfileMock />}
-                  {activeView === 'payroll' && <PayrollMock />}
-                  {activeView === 'academics' && <AcademicsMock />}
-                </div>
-              </div>
+          {showcaseScreenshot ? (
+            <div className={`product-dashboard-image${screenshotClass}`}>
+              <img src={showcaseScreenshot} alt={showcaseScreenshotAlt} />
             </div>
+          ) : (
+            <>
+              {activeView === 'login' ? <LoginMock /> : (
+                <div className="erp-screen">
+                  <ProductSidebar activeView={activeView} onNavigate={setActiveView} />
+                  <div className="erp-main">
+                    <ProductTopbar />
+                    <div className="erp-page-content">
+                      {activeView === 'students' && <StudentDirectoryMock onSelect={() => setActiveView('profile')} />}
+                      {activeView === 'profile' && <StudentProfileMock />}
+                      {activeView === 'payroll' && <PayrollMock />}
+                    </div>
+                  </div>
+                </div>
+              )}
+              <div className="product-sample-label"><span><Sparkles size={11} /></span> Product preview · Illustrative interface and sample data</div>
+            </>
           )}
-          <div className="product-sample-label"><span><Sparkles size={11} /></span> Product preview · Illustrative interface and sample data</div>
         </div>
         <div className="tour-bottom-note">
           <span><ShieldCheck size={17} /> Purpose-built for the everyday work of schools</span>
@@ -93,7 +159,7 @@ function ProductShowcase() {
 function ProductSidebar({ activeView, onNavigate }: { activeView: ProductView; onNavigate: (view: ProductView) => void }) {
   return (
     <aside className="erp-sidebar">
-      <div className="erp-sidebar-logo"><span className="erp-logo-glyph"><GraduationCap size={15} /></span><span>rafs</span></div>
+      <div className="erp-sidebar-logo"><img src={iemsLogo} alt="IEMS" /></div>
       <span className="erp-sidebar-caption">MAIN MENU</span>
       <button type="button" className={`erp-sidebar-link${activeView === 'dashboard' ? ' selected' : ''}`} onClick={() => onNavigate('dashboard')}><LayoutDashboard />Dashboard</button>
       <button type="button" className={`erp-sidebar-link${activeView === 'students' || activeView === 'profile' ? ' selected' : ''}`} onClick={() => onNavigate('students')}><UsersRound />Students<ChevronDown className="erp-link-chevron" /></button>
@@ -126,51 +192,6 @@ function PageTitle({ eyebrow, title, description, action }: { eyebrow?: string; 
       {action && <div className="erp-page-action">{action}</div>}
     </div>
   )
-}
-
-function DashboardMock() {
-  return (
-    <>
-      <PageTitle title="School Overview Dashboard" description="Real-time enrollment, academic staff metrics, and fee collection overview." action={<span className="erp-period-chip"><CalendarDays size={11} /> Academic Year 2026–27 <ChevronDown size={10} /></span>} />
-      <div className="erp-metric-grid">
-        <MetricCard label="Total Students" value="1,420" icon={<UsersRound />} tone="metric-blue" />
-        <MetricCard label="Total Staff Members" value="86" icon={<UserRound />} tone="metric-orange" />
-        <MetricCard label="Fees Collected" value="1,280 students" icon={<Wallet />} tone="metric-green" />
-        <MetricCard label="Fees Pending" value="140 students" icon={<CreditCard />} tone="metric-yellow" />
-      </div>
-      <div className="erp-dashboard-grid">
-        <section className="erp-panel erp-cashflow">
-          <PanelHeading title="Financial Cashflow (Income & Expense)" subtitle="Monthly revenue vs institutional disbursements" />
-          <div className="erp-chart-legend"><span><i className="legend-blue" /> Income</span><span><i className="legend-orange" /> Expense</span></div>
-          <div className="erp-demo-chart" aria-label="Illustrative income and expense chart">{[65, 82, 74, 92, 88, 100].map((height, index) => <div className="erp-demo-chart-column" key={index}><span className="erp-demo-bars"><i style={{ height: `${height}%` }} /><i style={{ height: `${height * .59}%` }} /></span><small>{['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'][index]}</small></div>)}</div>
-          <div className="erp-cashflow-summary"><span>Monthly inflow<b>₹1,42,500</b></span><span>Monthly outflow<b>₹84,200</b></span><span>Net balance<b>+₹58,300</b></span></div>
-        </section>
-        <section className="erp-panel erp-years-panel">
-          <PanelHeading title="Yearly Student Count" subtitle="Enrollment by academic year" />
-          <div className="erp-year-bars">{['2021', '2022', '2023', '2024', '2025', '2026'].map((year, index) => <div className="erp-year-bar" key={year}><span>{year}</span><i style={{ width: `${42 + index * 10}%` }} /><b>{[580, 1120, 1240, 1310, 1385, 1420][index]} students</b></div>)}</div>
-        </section>
-        <section className="erp-panel erp-pending-panel">
-          <PanelHeading title="Pending Student Fees" subtitle="Recent outstanding invoices requiring attention" badge="140 pending" />
-          <div className="erp-mini-table">
-            <div className="erp-mini-table-head"><span>STUDENT NAME</span><span>CLASS</span><span>AMOUNT</span><span>DUE DATE</span></div>
-            {['Aarav Patel', 'Sneha Mukherjee', 'Kabir Sengupta'].map((name, index) => <div className="erp-mini-table-row" key={name}><span><i className="tiny-avatar">{name[0]}</i>{name}</span><span>Class {['X-A', 'VIII-B', 'XI-Sc'][index]}</span><b>₹{['450', '380', '620'][index]}</b><span className={`due-tag${index === 1 ? ' due-soon' : ''}`}>{['Overdue', 'Due soon', 'Overdue'][index]}</span></div>)}
-          </div>
-        </section>
-        <section className="erp-panel erp-notes-panel">
-          <PanelHeading title="Quick Notes" subtitle="Reminders & institutional memos" />
-          {['Parent-Teacher Council', 'Science Fair Registrations', 'Quarterly Fee Audit'].map((note) => <div className="erp-note-row" key={note}><span>✦</span><b>{note}<small>School office · Reminder for this week</small></b><Ellipsis size={13} /></div>)}
-        </section>
-      </div>
-    </>
-  )
-}
-
-function MetricCard({ label, value, icon, tone }: { label: string; value: string; icon: ReactNode; tone: string }) {
-  return <article className={`erp-metric-card ${tone}`}><div><span>{label}</span><b>{value}</b></div><span className="erp-metric-icon">{icon}</span></article>
-}
-
-function PanelHeading({ title, subtitle, badge }: { title: string; subtitle: string; badge?: string }) {
-  return <div className="erp-panel-heading"><div><h4>{title}</h4><p>{subtitle}</p></div>{badge && <span className="erp-panel-badge">{badge}</span>}</div>
 }
 
 function StudentDirectoryMock({ onSelect }: { onSelect: () => void }) {
@@ -236,33 +257,56 @@ function PayrollMock() {
   )
 }
 
-function AcademicsMock() {
-  return (
-    <>
-      <PageTitle eyebrow="✦ ACADEMIC STRUCTURE" title="Academic Sessions" description="Manage your school's academic sessions, classes, sections, and subjects." />
-      <div className="erp-info-banner"><CircleHelp size={13} /> Academic setup APIs can connect your school's structure and records.</div>
-      <div className="erp-academic-steps"><b>1 · Academic Sessions</b><span>2 · Classes</span><span>3 · Sections</span><span>4 · Subjects</span></div>
-      <div className="erp-academic-grid">{['Academic Sessions', 'Classes', 'Sections', 'Subjects'].map((title, index) => <article className={`erp-academic-card${index ? ' locked' : ''}`} key={title}><div><span className="erp-academic-icon"><BookOpen size={14} /></span><h4>{title}<small>{index ? 'Select the previous level first' : 'Manage school year structure'}</small></h4><button type="button" aria-label={`Add ${title}`} disabled={index > 0}>+</button></div><span className="erp-academic-empty">{index ? <LockKeyhole size={17} /> : <CalendarDays size={17} />}</span><b>{index ? `Select ${['', 'an academic year', 'a class', 'a section'][index]} first` : 'No academic sessions yet'}</b><small>{index ? 'Choose the previous level to continue.' : 'Create an academic session to begin building your school structure.'}</small></article>)}</div>
-    </>
-  )
-}
-
 function LoginMock() {
   return (
     <div className="erp-login-screen">
-      <div className="erp-login-brand"><span className="erp-logo-glyph"><GraduationCap size={16} /></span> rafs <span>Verified Campus ERP</span></div>
-      <div className="erp-login-card">
-        <span className="erp-login-kicker">◉ PORTAL ACCESS</span>
-        <span className="erp-login-year">Academic 2026–27</span>
-        <h3>Institute Sign In</h3>
-        <p>Enter your authorized credentials to access administrative tools.</p>
-        <label>Email or mobile number<input readOnly value="name@organization.com" aria-label="Sample email address" /></label>
-        <label>Password<input readOnly value="••••••••••" aria-label="Sample password" /></label>
-        <div className="erp-login-options"><span>□ Remember credentials</span><span>Forgot password?</span></div>
-        <button type="button">Sign in to dashboard <ArrowRight size={13} /></button>
-        <small>This is an illustrative sign-in screen. It does not authenticate users.</small>
+      <header className="erp-login-header">
+        <img src={iemsLogo} alt="IEMS – Indian Education Management System" />
+        <span className="erp-login-verified"><ShieldCheck size={12} /> Verified Campus ERP</span>
+        <a href="/contact"><CircleHelp size={12} /> Need Help?</a>
+      </header>
+      <div className="erp-login-body">
+        <section className="erp-login-card">
+          <div className="erp-login-card-heading">
+            <span className="erp-login-kicker"><Building2 size={11} /> PORTAL ACCESS</span>
+            <span className="erp-login-year">Academic 2026-27</span>
+          </div>
+          <h3>Institute Sign In</h3>
+          <p>Enter your authorized credentials to access administrative tools.</p>
+          <label htmlFor="preview-login-email"><Mail size={12} /> Email or mobile number <span>*</span></label>
+          <div className="erp-login-input"><UserRound size={13} /><input id="preview-login-email" readOnly placeholder="name@organization.com or mobile number" aria-label="Email or mobile number" /></div>
+          <label htmlFor="preview-login-password"><LockKeyhole size={12} /> Password <span>*</span></label>
+          <div className="erp-login-input is-focused"><KeyRound size={13} /><input id="preview-login-password" readOnly type="password" placeholder="Enter your security password" aria-label="Password" /><EyeOff size={13} className="erp-login-eye" /></div>
+          <div className="erp-login-options"><a href="/contact">Forgot password?</a></div>
+          <button type="button">Sign In to Dashboard <ArrowRight size={13} /></button>
+        </section>
+        <section className="erp-login-visual" aria-label="Illustration of the IEMS school management platform">
+          <div className="erp-login-orbit-ring" />
+          <div className="erp-login-accent-icon erp-accent-book"><BookOpen size={22} /></div>
+          <div className="erp-login-accent-icon erp-accent-bulb"><Lightbulb size={22} /></div>
+          <div className="erp-login-accent-icon erp-accent-cap"><GraduationCap size={24} /></div>
+          <div className="erp-login-accent-icon erp-accent-code"><Code2 size={22} /></div>
+          <div className="erp-login-cloud"><CloudUpload size={27} /></div>
+          <div className="erp-login-module erp-module-admissions"><UsersRound size={15} /><span>Admissions</span></div>
+          <div className="erp-login-module erp-module-attendance"><Fingerprint size={15} /><span>Attendance</span></div>
+          <div className="erp-login-module erp-module-exams"><ClipboardList size={15} /><span>Exams &amp; Results</span></div>
+          <div className="erp-login-module erp-module-timetable"><CalendarDays size={15} /><span>Timetable</span></div>
+          <div className="erp-login-module erp-module-fees"><Wallet size={15} /><span>Fees &amp; Accounts</span></div>
+          <div className="erp-login-module erp-module-students"><UsersRound size={15} /><span>Student Management</span></div>
+          <div className="erp-login-module erp-module-staff"><BriefcaseBusiness size={15} /><span>Staff Management</span></div>
+          <div className="erp-login-module erp-module-communication"><MessageCircleMore size={15} /><span>Communication</span></div>
+          <div className="erp-login-module erp-module-reports"><Activity size={15} /><span>Reports &amp; Analytics</span></div>
+          <div className="erp-login-dashboard-card">
+            <div className="erp-login-dash-top"><span><GraduationCap size={12} /> Education Management System</span><i /><i /><i /></div>
+            <div className="erp-login-dash-metrics"><i /><i /><i /><i /></div>
+            <div className="erp-login-dash-content"><div className="erp-login-dash-chart"><i /><i /><i /><i /><i /><i /></div><div className="erp-login-dash-donut" /></div>
+          </div>
+          <div className="erp-login-book-stack"><i /><i /><GraduationCap size={28} /></div>
+          <div className="erp-login-floating-note"><span><Wallet size={12} /></span><div><b>Instant Fee Collection</b><small>Automated Invoicing &amp; SMS</small></div></div>
+          <div className="erp-login-caption"><b>Unified Campus Intelligence Platform</b><span>Seamless academic records, staff payroll, transportation routes, and fee accounting.</span></div>
+        </section>
       </div>
-      <div className="erp-login-caption"><b>Unified Campus Intelligence Platform</b><span>Academic records, staff workflows, and school administration in one place.</span></div>
+      <footer className="erp-login-footer"><span><LockKeyhole size={9} /> 256-bit SSL encrypted</span><i /> School Management ERP © 2026 <i /> All rights reserved</footer>
     </div>
   )
 }

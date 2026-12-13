@@ -13,7 +13,7 @@ function BlogHeader({ activePage = 'resources' }: BlogHeaderProps) {
   return (
     <header className="site-header blog-header">
       <nav className="navbar container" aria-label="Blog navigation">
-        <a className="brand" href="/" onClick={closeMenu} aria-label="IEMS home"><img src={logo} alt="IEMS — Indian Education Management Solution" /></a>
+        <a className="brand" href="/" onClick={closeMenu} aria-label="IEMS home"><img src={logo} alt="IEMS — Indian Education Management System" /></a>
         <button
           className="menu-toggle"
           type="button"

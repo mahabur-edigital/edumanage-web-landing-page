@@ -8,7 +8,7 @@ export interface PublicSiteSettings {
 }
 
 export const defaultPublicSiteSettings: PublicSiteSettings = {
-  businessName: 'RAFS eDigital Technologies Pvt. Ltd.',
+  businessName: 'IEMS – Indian Education Management System',
   supportEmail: 'sales@rafsedigital.com',
   supportPhone: '+91 8001312220',
   whatsappNumber: '+91 96798 68503',

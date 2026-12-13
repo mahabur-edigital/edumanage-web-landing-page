@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { ArrowLeft, FileText, ShieldCheck } from 'lucide-react'
-import BlogFooter from '../components/BlogFooter'
 import BlogHeader from '../components/BlogHeader'
+import Footer from '../components/Footer'
 
 interface LegalPageProps {
   documentType: 'privacy' | 'terms'
@@ -10,19 +10,19 @@ interface LegalPageProps {
 const documentContent = {
   privacy: {
     title: 'Privacy Policy',
-    description: 'Privacy policy for iEms – Indian Education Management Solutions.',
+    description: 'Privacy policy for IEMS – Indian Education Management System.',
     date: 'Last Updated: 10 December 2026',
     body: `PRIVACY POLICYF
 
-iEms – Indian Education Management Solutions
+IEMS – Indian Education Management System
 
 Last Updated: 10 December 2026
 
 1. Introduction
 
-RAFS eDigital Technologies Pvt. Ltd. ("Company", "we", "our", or "us") is committed to protecting the privacy and personal information of individuals who use our iEms platform.
+RAFS eDigital Technologies Pvt. Ltd. ("Company", "we", "our", or "us") is committed to protecting the privacy and personal information of individuals who use our IEMS platform.
 
-iEms ("Indian Education Management Solutions ") is an education technology platform designed to help schools, colleges, educational institutions, teachers, students and parents manage academic and administrative activities digitally.
+IEMS ("Indian Education Management System") is an education technology platform designed to help schools, colleges, educational institutions, teachers, students and parents manage academic and administrative activities digitally.
 
 This Privacy Policy explains how we collect, use, store, process, share and protect personal information when you access or use our website, applications, software, services and associated features available through https://iems.app (collectively referred to as the "Services").
 
@@ -113,7 +113,7 @@ We may collect information you provide when communicating with us through email,
 
 We may use collected information for the following purposes:
 
-1. To provide and operate the iEms education management platform.
+1. To provide and operate the IEMS education management platform.
 2. To create and manage student, parent, teacher and administrator accounts.
 3. To manage admissions and academic records.
 4. To record and monitor student and staff attendance.
@@ -137,7 +137,7 @@ However, we may share or disclose information in the following circumstances:
 
 A. Educational Institutions
 
-Student, parent, teacher and staff information may be accessible to authorised representatives of the educational institution using the iEms platform.
+Student, parent, teacher and staff information may be accessible to authorised representatives of the educational institution using the IEMS platform.
 
 B. Service Providers
 
@@ -206,7 +206,7 @@ Where an educational institution controls student records, requests concerning t
 
 9. Children's Privacy and Student Information
 
-iEms is designed for educational institutions and may process personal information relating to students who are under 18 years of age.
+IEMS is designed for educational institutions and may process personal information relating to students who are under 18 years of age.
 
 We recognise the importance of protecting children's personal information.
 
@@ -295,7 +295,7 @@ If you have any questions, concerns, complaints or requests relating to this Pri
 
 Company Name: RAFS eDigital Technologies Pvt. Ltd.
 
-Brand Name: iEms – Indian Education Management Solutions
+Brand Name: IEMS – Indian Education Management System
 
 Email: iems.edtech@gmail.com
 
@@ -309,15 +309,15 @@ Location: Kolkata, West Bengal, India.
 
 © 2026 RAFS eDigital Technologies Pvt. Ltd. All Rights Reserved.
 
-iEms – Empowering Educational Institutions Through Digital Technology.`,
+IEMS – Empowering Educational Institutions Through Digital Technology.`,
   },
   terms: {
     title: 'Terms and Conditions',
-    description: 'Terms and conditions for iEms – Indian Education Management Solutions.',
+    description: 'Terms and conditions for IEMS – Indian Education Management System.',
     date: 'Last Updated: 10 December 2026',
     body: `TERMS AND CONDITIONS
 
-iEms – Indian Education Management Solutions
+IEMS – Indian Education Management System
 
 Last Updated: 10 December 2026
 
@@ -325,7 +325,7 @@ Last Updated: 10 December 2026
 
 These Terms and Conditions ("Terms") govern access to and use of the website https://iems.app, associated applications, dashboards, software and services (collectively referred to as the "Platform"), owned, managed and operated by RAFS eDigital Technologies Pvt. Ltd. ("Company", "we", "us" or "our").
 
-The Company provides its education technology platform under the brand name iEms – Indian Education Management Solutions .
+The Company provides its education technology platform under the brand name IEMS – Indian Education Management System.
 
 The Platform is designed to help schools, colleges, coaching centres and other educational institutions manage their academic, administrative and operational activities digitally.
 
@@ -339,13 +339,13 @@ For the purposes of these Terms:
 
 "Company" means RAFS eDigital Technologies Pvt. Ltd.
 
-"Brand" means iEms – Indian Education Management Solutions .
+"Brand" means IEMS – Indian Education Management System.
 
-"Platform" means the iEms website, web applications, mobile applications, dashboards, software and related digital infrastructure.
+"Platform" means the IEMS website, web applications, mobile applications, dashboards, software and related digital infrastructure.
 
-"Services" means the software and technology services provided through iEms, including school management, student management, attendance management, fee management, staff management, examination management, notifications, reporting and other available modules.
+"Services" means the software and technology services provided through IEMS, including school management, student management, attendance management, fee management, staff management, examination management, notifications, reporting and other available modules.
 
-"Institution" means any school, college, coaching centre, educational organisation or other entity registered to use iEms.
+"Institution" means any school, college, coaching centre, educational organisation or other entity registered to use IEMS.
 
 "Administrator" means an authorised person appointed by an Institution to manage its account and activities on the Platform.
 
@@ -357,7 +357,7 @@ For the purposes of these Terms:
 
 3. Acceptance of Terms
 
-By accessing or using iEms, you acknowledge that:
+By accessing or using IEMS, you acknowledge that:
 
 1. You have read and understood these Terms.
 2. You agree to comply with the applicable terms, policies and guidelines.
@@ -373,7 +373,7 @@ These Terms may constitute electronic records under applicable Indian informatio
 
 A. Educational Institutions
 
-An Institution using iEms must:
+An Institution using IEMS must:
 
 - Be legally established or otherwise authorised to provide educational services.
 - Provide accurate institutional and registration information.
@@ -419,7 +419,7 @@ The Company reserves the right to suspend or restrict accounts containing false 
 
 6. Scope of Services
 
-iEms provides digital education management and administrative software solutions, which may include the following modules:
+IEMS provides digital education management and administrative software solutions, which may include the following modules:
 
 A. Student Management
 
@@ -480,7 +480,7 @@ The Company may introduce, update, modify or discontinue features in accordance 
 
 7. Subscription Plans and Fees
 
-iEms may offer free and paid subscription plans.
+IEMS may offer free and paid subscription plans.
 
 The subscription price, duration, number of permitted users, available modules and other applicable conditions will be communicated through the website, quotation, invoice or separate subscription agreement.
 
@@ -557,7 +557,7 @@ If an Institution makes duplicate payments for the same subscription or invoice,
 
 D. Institution-Collected Fees
 
-Where an Institution uses iEms to manage student fee collections, the Institution's own fee refund and cancellation policies will apply to amounts collected on its behalf.
+Where an Institution uses IEMS to manage student fee collections, the Institution's own fee refund and cancellation policies will apply to amounts collected on its behalf.
 
 The Company is not responsible for determining or approving an Institution's student fee refund decisions.
 
@@ -566,12 +566,12 @@ The Company is not responsible for determining or approving an Institution's stu
 The Institution is responsible for:
 
 1. Providing accurate student, parent, teacher and staff information.
-2. Ensuring that information uploaded to iEms is lawfully collected.
+2. Ensuring that information uploaded to IEMS is lawfully collected.
 3. Obtaining required parental, guardian or user permissions.
 4. Maintaining appropriate administrator and user access controls.
 5. Verifying attendance, academic and fee records.
 6. Maintaining the accuracy of institutional data.
-7. Informing Users about the institution's use of iEms.
+7. Informing Users about the institution's use of IEMS.
 8. Complying with applicable educational, privacy and data protection laws.
 9. Informing the Company of any suspected misuse or security incident involving the institutional account.
 
@@ -579,7 +579,7 @@ The Institution must not upload unlawful, misleading, defamatory or unauthorised
 
 12. Biometric Attendance and Device Integration
 
-iEms may support integration with compatible biometric attendance devices and third-party attendance systems.
+IEMS may support integration with compatible biometric attendance devices and third-party attendance systems.
 
 Such integrations may include fingerprint, facial recognition, iris or other supported authentication technologies, depending on the device and configuration.
 
@@ -598,7 +598,7 @@ The Company does not guarantee uninterrupted operation of third-party biometric 
 
 The Institution or relevant lawful data owner retains its rights in the information and records submitted to the Platform.
 
-The Company does not claim ownership of student records, academic records, institutional documents or other User Data merely because such information is stored or processed through iEms.
+The Company does not claim ownership of student records, academic records, institutional documents or other User Data merely because such information is stored or processed through IEMS.
 
 The Company may process User Data to:
 
@@ -614,7 +614,7 @@ Institutions are responsible for ensuring that they have the necessary legal aut
 
 14. Privacy and Personal Information
 
-Use of iEms is also governed by our Privacy Policy, available at:
+Use of IEMS is also governed by our Privacy Policy, available at:
 
 https://iems.app
 
@@ -626,7 +626,7 @@ Users may contact the Company for questions or requests relating to personal inf
 
 15. Intellectual Property Rights
 
-All intellectual property rights in the iEms Platform, including but not limited to:
+All intellectual property rights in the IEMS Platform, including but not limited to:
 
 - Software and source code.
 - Website design and layouts.
@@ -838,7 +838,7 @@ Failure by the Company to enforce any provision of these Terms shall not constit
 
 30. Entire Agreement
 
-These Terms, together with the Privacy Policy, applicable subscription agreements, quotations and other expressly incorporated service-specific agreements, constitute the agreement governing the use of iEms.
+These Terms, together with the Privacy Policy, applicable subscription agreements, quotations and other expressly incorporated service-specific agreements, constitute the agreement governing the use of IEMS.
 
 Where a separately signed agreement expressly overrides a provision of these Terms, the relevant provision of that signed agreement shall prevail for the specific subject matter.
 
@@ -848,7 +848,7 @@ For questions, support requests, complaints or clarification regarding these Ter
 
 Company Name: RAFS eDigital Technologies Pvt. Ltd.
 
-Brand Name: iEms – Indian Education Management Solutions
+Brand Name: IEMS – Indian Education Management System
 
 Email Address: iems.edtech@gmail.com
 
@@ -860,47 +860,115 @@ Location: Kolkata, West Bengal, India.
 
 © 2026 RAFS eDigital Technologies Pvt. Ltd. All Rights Reserved.
 
-iEms – Empowering Educational Institutions Through Digital Technology.`,
+IEMS – Empowering Educational Institutions Through Digital Technology.`,
   },
 }
 
 const importantTextPattern = /^(?:If you do not agree with these Terms|Students under 18 years of age|The Company reserves the right to suspend or restrict|The Institution is responsible for managing|The Institution is responsible for:|We do not sell users' personal information|Biometric information will only be processed|Required parental or guardian consent|Users are responsible for maintaining|Subscription fees are generally non-refundable|The Company does not claim ownership|The Company does not guarantee uninterrupted|Users must not:|The Company may suspend or restrict access|The Platform and Services are provided|To the maximum extent permitted by applicable law|Subject to applicable law, the Company's aggregate liability|Subject to applicable laws, users may have the right|Withdrawal of consent will not affect|Where required by applicable law|These Terms shall be governed|Any disputes arising in connection with this Privacy Policy)/i
 
-function renderLegalDocument(body: string) {
-  const lines = body.split('\n')
-  return lines.map((line, index) => {
-    const isTitle = line === 'PRIVACY POLICYF' || line === 'TERMS AND CONDITIONS'
-    const isHeading = /^\d{1,2}\. |^[A-G]\. /.test(line)
-    const isImportant = importantTextPattern.test(line)
-    const className = [
-      isTitle || isHeading ? 'legal-document-heading' : '',
-      isImportant ? 'legal-document-highlight' : '',
-    ].filter(Boolean).join(' ')
+function findSectionHeadings(lines: string[]) {
+  const headingIndexes = new Set<number>()
+  let nextHeadingNumber = 1
 
+  lines.forEach((line, index) => {
+    const match = line.match(/^(\d{1,2})\. /)
+    const followsBlankLine = index === 0 || !lines[index - 1].trim()
+    const endsWithSentencePunctuation = /[.!?]$/.test(line.trim())
+
+    if (match && Number(match[1]) === nextHeadingNumber && followsBlankLine && !endsWithSentencePunctuation) {
+      headingIndexes.add(index)
+      nextHeadingNumber += 1
+    }
+  })
+
+  return headingIndexes
+}
+
+function renderLegalLine(line: string, index: number, lineCount: number, sectionHeadings: Set<number>) {
+  if (!line) {
     return (
-      <span className={className || undefined} key={index}>
-        {line}
-        {index < lines.length - 1 ? '\n' : ''}
+      <span className="legal-document-gap" aria-hidden="true" key={index}>
+        {index < lineCount - 1 ? '\n' : ''}
       </span>
     )
+  }
+
+  const isTitle = line === 'PRIVACY POLICYF' || line === 'TERMS AND CONDITIONS'
+  const isSectionHeading = sectionHeadings.has(index)
+  const isSubheading = /^[A-G]\. /.test(line)
+  const isImportant = importantTextPattern.test(line)
+  const className = [
+    'legal-document-line',
+    isTitle || isSectionHeading || isSubheading ? 'legal-document-heading' : '',
+    isTitle ? 'legal-document-title' : '',
+    isSectionHeading ? 'legal-document-section-heading' : '',
+    isSubheading ? 'legal-document-subheading' : '',
+    isImportant ? 'legal-document-highlight' : '',
+  ].filter(Boolean).join(' ')
+
+  return (
+    <span className={className} key={index}>
+      {line}
+      {index < lineCount - 1 ? '\n' : ''}
+    </span>
+  )
+}
+
+function renderLegalDocument(body: string, asCards = false) {
+  const lines = body.split('\n')
+  const sectionHeadings = findSectionHeadings(lines)
+  if (!asCards) {
+    return lines.map((line, index) => renderLegalLine(line, index, lines.length, sectionHeadings))
+  }
+
+  const introduction: { line: string; index: number }[] = []
+  const sections: { heading: string; index: number; lines: { line: string; index: number }[] }[] = []
+  let currentSection: (typeof sections)[number] | undefined
+
+  lines.forEach((line, index) => {
+    if (sectionHeadings.has(index)) {
+      currentSection = { heading: line, index, lines: [] }
+      sections.push(currentSection)
+    } else if (currentSection) {
+      currentSection.lines.push({ line, index })
+    } else {
+      introduction.push({ line, index })
+    }
   })
+
+  return (
+    <>
+      <section className="legal-document-intro">
+        {introduction.map(({ line, index }) => renderLegalLine(line, index, lines.length, sectionHeadings))}
+      </section>
+      {sections.map(({ heading, index, lines: sectionLines }) => (
+        <section className="legal-section-card" key={index}>
+          <h2 className="legal-document-heading legal-document-section-heading">
+            {heading}
+            {index < lines.length - 1 ? '\n' : ''}
+          </h2>
+          {sectionLines.map(({ line, index: lineIndex }) => renderLegalLine(line, lineIndex, lines.length, sectionHeadings))}
+        </section>
+      ))}
+    </>
+  )
 }
 
 function LegalPage({ documentType }: LegalPageProps) {
   const content = documentContent[documentType]
 
   useEffect(() => {
-    document.title = `${content.title} | Rafsplaza`
+    document.title = `${content.title} | IEMS`
     document.querySelector('meta[name="description"]')?.setAttribute('content', content.description)
   }, [content])
 
   return (
-    <div className="standalone-page legal-page">
+    <div className={`standalone-page legal-page${documentType === 'terms' ? ' legal-page-terms' : ''}`}>
       <BlogHeader activePage="legal" />
       <main>
         <section className="inner-page-hero legal-page-hero">
           <div className="container inner-page-hero-copy">
-            <span className="section-kicker">RAFSPLAZA · LEGAL</span>
+            <span className="section-kicker">IEMS · LEGAL</span>
             <h1>{content.title}</h1>
             <p>{content.description}</p>
           </div>
@@ -909,17 +977,17 @@ function LegalPage({ documentType }: LegalPageProps) {
           <aside className="legal-aside">
             <span className="legal-aside-icon">{documentType === 'privacy' ? <ShieldCheck size={20} /> : <FileText size={20} />}</span>
             <b>{documentType === 'privacy' ? 'Privacy Policy' : 'Terms and Conditions'}</b>
-            <p>iEms – Indian Education Management Solutions</p>
+            <p>IEMS – Indian Education Management System</p>
             <span className="legal-updated">{content.date}</span>
             <a href="/contact">Questions? Contact us →</a>
           </aside>
           <article className="legal-content">
-            <div className="legal-document">{renderLegalDocument(content.body)}</div>
-            <a className="legal-back-link" href="/"><ArrowLeft size={14} /> Back to Rafsplaza</a>
+            <div className="legal-document">{renderLegalDocument(content.body, documentType === 'terms')}</div>
+            <a className="legal-back-link" href="/"><ArrowLeft size={14} /> Back to IEMS</a>
           </article>
         </div>
       </main>
-      <BlogFooter />
+      <Footer />
     </div>
   )
 }

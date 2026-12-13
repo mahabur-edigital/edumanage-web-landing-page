@@ -1,16 +1,16 @@
 import { useEffect } from 'react'
 import { Clock3, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react'
-import BlogFooter from '../components/BlogFooter'
 import BlogHeader from '../components/BlogHeader'
 import ContactForm from '../components/ContactForm'
+import Footer from '../components/Footer'
 import { defaultPublicSiteSettings } from '../data/siteSettings'
 
 function Contact() {
   useEffect(() => {
-    document.title = 'Contact Rafsplaza | School ERP Enquiries'
+    document.title = 'Contact IEMS | School ERP Enquiries'
     document.querySelector('meta[name="description"]')?.setAttribute(
       'content',
-      'Contact Rafsplaza about a product demo, 7-day trial, School ERP pricing, or implementation for your institution.',
+      'Contact IEMS about a product demo, 7-day trial, School ERP pricing, or implementation for your institution.',
     )
   }, [])
 
@@ -22,7 +22,7 @@ function Contact() {
           <div className="container inner-page-hero-copy">
             <span className="section-kicker">CONTACT OUR TEAM</span>
             <h1>Let’s talk about<br /><span>your institution.</span></h1>
-            <p>Ask about the platform, request a demo, or start your 7-day full-access trial. Share your needs and the Rafsplaza team can follow up.</p>
+            <p>Ask about the platform, request a demo, or start your 7-day full-access trial. Share your needs and the IEMS team can follow up.</p>
             <div className="contact-hero-chips"><span><Clock3 size={14} /> Trial and demo enquiries</span><span><ShieldCheck size={14} /> School-focused support</span></div>
           </div>
         </section>
@@ -37,7 +37,7 @@ function Contact() {
         </section>
         <ContactForm />
       </main>
-      <BlogFooter />
+      <Footer />
     </div>
   )
 }
