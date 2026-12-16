@@ -21,6 +21,8 @@ function App() {
     page = <LegalPage documentType="privacy" />
   } else if (path === '/terms-and-conditions') {
     page = <LegalPage documentType="terms" />
+  } else if (path === '/refund-cancellation-policy') {
+    page = <LegalPage documentType="refund" />
   } else if (path.startsWith('/blog/')) {
     page = <BlogPost slug={decodeURIComponent(path.slice('/blog/'.length))} />
   } else {

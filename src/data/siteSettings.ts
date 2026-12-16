@@ -13,7 +13,7 @@ export const defaultPublicSiteSettings: PublicSiteSettings = {
   supportPhone: '+91 8001312220',
   whatsappNumber: '+91 96798 68503',
   whatsappMessage: 'Hi, I need help with School Management Software. Please share details about student management, fees, attendance, and other School ERP features.',
-  businessAddress: 'Magnet Chamber, 2nd Floor, Room No 202, 57D, Chittaranjan Avenue, Beside Central Metro - Gate No 2, Kolkata, West Bengal 700012',
+  businessAddress: 'RAFS eDigital Technologies Pvt. Ltd., Magnet Chamber, 2nd Floor, Room No 202, 57D, Chittaranjan Avenue, Beside Central Metro - Gate No 2, Kolkata, West Bengal 700012',
 }
 
 export const getWhatsAppUrl = () => {

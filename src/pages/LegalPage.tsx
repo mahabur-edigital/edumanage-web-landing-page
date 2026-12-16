@@ -4,7 +4,7 @@ import BlogHeader from '../components/BlogHeader'
 import Footer from '../components/Footer'
 
 interface LegalPageProps {
-  documentType: 'privacy' | 'terms'
+  documentType: 'privacy' | 'terms' | 'refund'
 }
 
 const documentContent = {
@@ -310,6 +310,155 @@ Location: Kolkata, West Bengal, India.
 © 2026 RAFS eDigital Technologies Pvt. Ltd. All Rights Reserved.
 
 IEMS – Empowering Educational Institutions Through Digital Technology.`,
+  },
+  refund: {
+title: 'Refund & Cancellation Policy',
+description: 'Refund and cancellation policy for IEMS – Indian Education Management System.',
+date: 'Last Updated: 10 December 2026',
+body: `REFUND & CANCELLATION POLICY
+
+iEMS – Indian Education Management Solutions
+
+Last Updated: 10 December 2026
+
+1. Introduction
+
+This Refund & Cancellation Policy governs subscription purchases, payments, cancellations and refund requests for iEMS – Indian Education Management Solutions, operated by RAFS eDigital Technologies Pvt. Ltd. ("Company", "we", "our" or "us").
+
+By purchasing or subscribing to our services through https://iems.app, you agree to the terms outlined in this policy.
+
+2. Subscription and Payment
+
+iEMS offers digital software solutions and subscription-based services to schools, colleges, coaching centres and other educational institutions.
+
+- Subscription plans may be available on daily, monthly, yearly or multi-year billing cycles.
+- All subscription fees must be paid in advance unless otherwise agreed in writing.
+- Applicable GST and other statutory taxes will be charged additionally.
+- Additional services, customisation, installation, integrations and technical support may attract separate charges.
+- Subscription activation is subject to successful payment verification.
+
+3. Refund Policy
+
+Since iEMS provides digital software subscriptions and access to online services, subscription payments are generally non-refundable once the subscription has been activated.
+
+However, refund requests may be considered in the following circumstances:
+
+1. Duplicate Payment: If the customer accidentally makes multiple payments for the same subscription or invoice.
+2. Failed Transaction: If the payment amount is deducted but the subscription is not activated and the transaction is not automatically reversed.
+3. Incorrect Billing: If an incorrect amount is charged due to a verified billing error by the Company.
+4. Service Non-Delivery: If the Company fails to provide the purchased service due to reasons directly attributable to the Company and the issue cannot reasonably be resolved.
+
+All refund requests will be reviewed and approved or rejected based on the circumstances, applicable agreements and legal requirements.
+
+4. Non-Refundable Conditions
+
+Refunds will generally not be provided in the following situations, except where required by applicable law:
+
+- Subscription services have already been activated.
+- The customer decides to discontinue using the software.
+- The Institution does not use the subscribed services.
+- The customer changes their mind after purchasing a subscription.
+- The subscription period has expired.
+- The customer fails to renew the subscription on time.
+- The customer violates the Terms & Conditions.
+- The customer requests cancellation due to internal administrative or management decisions.
+
+5. Cancellation Policy
+
+Customers may request cancellation of their subscriptions by contacting our official support team.
+
+The following conditions apply:
+
+- Cancellation requests must be submitted through our official email address.
+- Cancellation will not automatically entitle the customer to a refund.
+- Cancellation of an active subscription will generally take effect at the end of the current subscription period, unless otherwise agreed.
+- Access to paid features may be discontinued after the subscription expires or is terminated.
+- Any outstanding invoices or payment obligations must be cleared.
+
+6. Free Trial and Promotional Offers
+
+Where free trials, discounts or promotional subscriptions are offered:
+
+- Promotional offers are subject to their stated terms and validity.
+- Free trial access may be restricted or discontinued after the trial period.
+- Promotional subscriptions are generally non-refundable once activated, subject to applicable law.
+- Discounts cannot be combined unless expressly permitted.
+- The Company reserves the right to modify or discontinue promotional offers in accordance with applicable law.
+
+7. Refund Processing Time
+
+Approved refunds will generally be initiated within 7–10 business days after approval.
+
+The actual time taken for the amount to reflect in the customer's account may depend on the bank, payment gateway or original payment method.
+
+Refunds will normally be processed using the original payment method wherever possible.
+
+8. Refund Request Procedure
+
+To submit a refund or cancellation request, customers must contact us using the official email address.
+
+Please provide the following information:
+
+- Institution or Customer Name.
+- Registered Mobile Number.
+- Registered Email Address.
+- Invoice or Subscription ID.
+- Payment Transaction ID.
+- Payment Date.
+- Amount Paid.
+- Reason for Refund or Cancellation.
+- Relevant payment proof, if applicable.
+
+Incomplete requests may require additional information before processing.
+
+9. Subscription Expiry and Renewal
+
+Customers are responsible for monitoring their subscription validity and renewal dates.
+
+Upon subscription expiry:
+
+- Paid features may be suspended or restricted.
+- Access may be restored after successful renewal.
+- Applicable renewal charges will be communicated before payment.
+- Expired subscriptions will not automatically qualify for a refund.
+
+10. Institution-Collected Fees
+
+If an educational institution uses iEMS to manage student fee collection, the refund and cancellation policies for fees collected from students or parents shall be determined by the respective institution.
+
+RAFS eDigital Technologies Pvt. Ltd. is not responsible for independently approving or processing refunds of institutional fees unless expressly agreed in writing.
+
+11. Policy Amendments
+
+RAFS eDigital Technologies Pvt. Ltd. reserves the right to modify or update this Refund & Cancellation Policy from time to time.
+
+Any revised policy will be published on:
+
+https://iems.app
+
+Customers are encouraged to review this page periodically.
+
+12. Contact Us
+
+For refund requests, subscription cancellation, payment issues or other queries, please contact:
+
+Company Name: RAFS eDigital Technologies Pvt. Ltd.
+
+Brand Name: iEMS – Indian Education Management Solutions
+
+Email: iEMS.edtech@gmail.com
+
+Mobile: +91 7001007044
+
+Website: https://iems.app
+
+Location: Kolkata, West Bengal, India.
+
+---
+
+© 2026 RAFS eDigital Technologies Pvt. Ltd. All Rights Reserved.
+
+iEMS – Empowering Educational Institutions Through Digital Technology.`,
   },
   terms: {
     title: 'Terms and Conditions',
@@ -893,7 +1042,7 @@ function renderLegalLine(line: string, index: number, lineCount: number, section
     )
   }
 
-  const isTitle = line === 'PRIVACY POLICYF' || line === 'TERMS AND CONDITIONS'
+  const isTitle = line === 'PRIVACY POLICYF' || line === 'TERMS AND CONDITIONS' || line === 'REFUND & CANCELLATION POLICY'
   const isSectionHeading = sectionHeadings.has(index)
   const isSubheading = /^[A-G]\. /.test(line)
   const isImportant = importantTextPattern.test(line)
@@ -956,6 +1105,7 @@ function renderLegalDocument(body: string, asCards = false) {
 
 function LegalPage({ documentType }: LegalPageProps) {
   const content = documentContent[documentType]
+  const isStructuredDocument = documentType !== 'privacy'
 
   useEffect(() => {
     document.title = `${content.title} | IEMS`
@@ -963,7 +1113,7 @@ function LegalPage({ documentType }: LegalPageProps) {
   }, [content])
 
   return (
-    <div className={`standalone-page legal-page${documentType === 'terms' ? ' legal-page-terms' : ''}`}>
+    <div className={`standalone-page legal-page${isStructuredDocument ? ' legal-page-structured' : ''}`}>
       <BlogHeader activePage="legal" />
       <main>
         <section className="inner-page-hero legal-page-hero">
@@ -976,13 +1126,13 @@ function LegalPage({ documentType }: LegalPageProps) {
         <div className="container legal-layout">
           <aside className="legal-aside">
             <span className="legal-aside-icon">{documentType === 'privacy' ? <ShieldCheck size={20} /> : <FileText size={20} />}</span>
-            <b>{documentType === 'privacy' ? 'Privacy Policy' : 'Terms and Conditions'}</b>
+            <b>{content.title}</b>
             <p>IEMS – Indian Education Management System</p>
             <span className="legal-updated">{content.date}</span>
             <a href="/contact">Questions? Contact us →</a>
           </aside>
           <article className="legal-content">
-            <div className="legal-document">{renderLegalDocument(content.body, documentType === 'terms')}</div>
+            <div className="legal-document">{renderLegalDocument(content.body, isStructuredDocument)}</div>
             <a className="legal-back-link" href="/"><ArrowLeft size={14} /> Back to IEMS</a>
           </article>
         </div>
