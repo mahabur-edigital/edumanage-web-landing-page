@@ -51,13 +51,30 @@ const isPost = (value: unknown): value is Post => {
   return isText(post.bodyHtml) && Array.isArray(post.more) && post.more.every(isPostItem)
 }
 
+/**
+ * The caller's signal, also cut off after `ms`. Built by hand: AbortSignal.any
+ * is missing before Safari 17.4 and Chrome 116, and older phones still read the blog.
+ */
+function withTimeout(signal: AbortSignal, ms: number): { signal: AbortSignal; done: () => void } {
+  const controller = new AbortController()
+  const stop = () => controller.abort()
+  const timer = setTimeout(stop, ms)
+  if (signal.aborted) stop()
+  else signal.addEventListener('abort', stop, { once: true })
+  return {
+    signal: controller.signal,
+    done: () => {
+      clearTimeout(timer)
+      signal.removeEventListener('abort', stop)
+    },
+  }
+}
+
 /** GETs a route of the blog API. Never throws: a 404 is `missing`; anything else wrong is `failed`. */
 async function load<T>(path: string, signal: AbortSignal, check: (data: unknown) => T | null): Promise<Loaded<T>> {
+  const limited = withTimeout(signal, 20_000)
   try {
-    const response = await fetch(`${BLOG_API}${path}`, {
-      credentials: 'omit',
-      signal: AbortSignal.any([signal, AbortSignal.timeout(20_000)]),
-    })
+    const response = await fetch(`${BLOG_API}${path}`, { credentials: 'omit', signal: limited.signal })
     if (response.status === 404) return { state: 'missing' }
     if (!response.ok) return { state: 'failed' }
     const answer: unknown = await response.json()
@@ -65,6 +82,8 @@ async function load<T>(path: string, signal: AbortSignal, check: (data: unknown)
     return data === null ? { state: 'failed' } : { state: 'ok', data }
   } catch {
     return { state: 'failed' }
+  } finally {
+    limited.done()
   }
 }
 
