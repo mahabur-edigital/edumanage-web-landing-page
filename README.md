@@ -44,17 +44,11 @@ export default defineConfig([
 
 ```
 
-## Contact form email delivery
+## Contact form
 
-The contact form uses the EmailJS browser SDK. Copy `.env.example` to `.env.local` and set the EmailJS service ID, template ID, and public key:
+The contact form sends each enquiry to the IEMS API (`POST /api/v1/public/leads`), which stores it as a lead for Super Admin and emails the team. There is nothing to configure when building.
 
-```text
-VITE_EMAILJS_SERVICE_ID=your_service_id
-VITE_EMAILJS_TEMPLATE_ID=your_template_id
-VITE_EMAILJS_PUBLIC_KEY=your_public_key
-```
-
-Configure the EmailJS template to accept `name`, `school_name`, `institution_type`, `email`, `phone`, `student_count`, `purpose`, `message`, `plan_id`, `plan_name`, `plan_price`, `plan_unit_price`, `plan_subtotal`, `requested_students`, `plan_gst`, and `plan_total`. Plan fields are blank for general demo or trial enquiries. The browser form reports a setup error until all three values are present. These Vite variables are public client-side configuration; protect the EmailJS service with its allowed-origin and rate-limit settings.
+The API address is `leadApiUrl` in `src/data/siteSettings.ts`. The API only accepts the form from addresses listed in its `PUBLIC_FORM_ORIGINS` setting (`https://iems.app` and `https://www.iems.app`), so the form cannot send from `localhost` unless that address is added on the API used.
 
 ## Public company contact settings
 
