@@ -14381,3 +14381,151 @@ button {
     padding: 18px 17px;
   }
 }
+
+/* A blog article's text from the API (blog-plan.md Task 14). The values
+   match the hand-written articles: .article-intro, section h2, p and ul. */
+.article-body {
+  color: #5f5e6d;
+  overflow-wrap: anywhere;
+}
+
+.article-body > p:first-child {
+  margin: 0;
+  color: #4d4b5e;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.article-body p {
+  margin: 0 0 12px;
+  color: #686776;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.article-body h2,
+.article-body h3,
+.article-body h4 {
+  margin: 31px 0 10px;
+  color: var(--brand-navy);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.5;
+}
+
+.article-body h2 {
+  font-size: 22px;
+}
+
+.article-body h3 {
+  font-size: 18px;
+}
+
+.article-body h4 {
+  font-size: 16px;
+}
+
+.article-body a {
+  color: var(--brand-orange-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.article-body a:hover {
+  color: var(--brand-navy);
+}
+
+.article-body ul,
+.article-body ol {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding-left: 19px;
+  color: #666575;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.article-body li > p {
+  margin: 0;
+}
+
+.article-body blockquote {
+  margin: 24px 0;
+  padding: 4px 0 4px 18px;
+  border-left: 3px solid var(--brand-orange);
+  color: #4d4b5e;
+  font-style: italic;
+}
+
+.article-body hr {
+  margin: 31px 0;
+  border: 0;
+  border-top: 1px solid #e9e7ef;
+}
+
+.article-body figure {
+  margin: 24px 0;
+}
+
+.article-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.article-body figcaption {
+  margin-top: 8px;
+  color: #777584;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.article-body figure.table {
+  overflow-x: auto;
+}
+
+.article-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.article-body th,
+.article-body td {
+  padding: 8px 10px;
+  border: 1px solid #e9e7ef;
+  text-align: left;
+  vertical-align: top;
+}
+
+.article-body th {
+  color: var(--brand-navy);
+  background: #faf9fc;
+  font-weight: 650;
+}
+
+.article-video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #10083f;
+}
+
+.article-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 560px) {
+  .article-body h2 {
+    font-size: 19px;
+  }
+}
