@@ -3392,7 +3392,6 @@ button {
   }
 
   .final-cta-action {
-    width: auto;
   }
 
   .final-cta h2 {
@@ -14579,4 +14578,44 @@ button {
 
 .article-body .article-video {
   margin: 24px 0;
+}
+
+/* "In this article": one link a line, as the "More from the journal" box. */
+.article-toc {
+  display: grid;
+  gap: 9px;
+  padding: 14px;
+  border: 1px solid #e9e7ef;
+  border-radius: 9px;
+}
+
+.article-toc > a {
+  padding-top: 8px;
+  border-top: 1px solid #efedf3;
+  color: #514f62;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.article-toc > a:hover {
+  color: var(--brand-orange-dark);
+}
+
+/* On a phone a cover picture sits under the title, whole, not faded at the edge. */
+@media (max-width: 800px) {
+  .article-cover-art:has(.article-cover-picture) {
+    position: relative;
+    top: auto;
+    right: auto;
+    height: auto;
+    width: min(var(--container), calc(100% - 64px));
+    margin: 22px auto 0;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .article-cover-art:has(.article-cover-picture) {
+    width: calc(100% - 36px);
+  }
 }
