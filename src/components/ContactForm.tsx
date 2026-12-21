@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from 'react'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
-import emailjs from '@emailjs/browser'
 import contactEmailIcon from '../assets/contact-3d-email.png'
 import contactLocationIcon from '../assets/contact-3d-location.png'
 import contactPhoneIcon from '../assets/contact-3d-phone.png'
@@ -8,6 +7,7 @@ import contactIllustration from '../assets/contact-3d-school.png'
 import { defaultPublicSiteSettings } from '../data/siteSettings'
 import { calculatePrice, formatPricePaise, GST_RATE_PERCENT, MAX_USER_COUNT, pricingTerms, primePlan } from '../data/pricing'
 import iemsLogo from '../assets/iems-logo.png'
+import { sendLead } from '../lib/sendLead'
 
 type FormField = 'institutionType' | 'name' | 'school' | 'email' | 'phone' | 'studentCount' | 'message'
 
@@ -83,45 +83,39 @@ function ContactForm() {
       return
     }
 
-    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID
-    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
-    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-
-    if (!serviceId || !templateId || !publicKey) {
-      setSubmissionStatus('error')
-      setSubmissionMessage('The contact form is not connected yet. Please contact the IEMS team directly while EmailJS setup is completed.')
-      return
-    }
-
     setSubmissionStatus('sending')
     setSubmissionMessage('')
-    try {
-      await emailjs.send(serviceId, templateId, {
-        name: String(data.get('name') ?? ''),
-        school_name: String(data.get('school') ?? ''),
-        institution_type: String(data.get('institutionType') ?? ''),
-        email: String(data.get('email') ?? ''),
-        phone,
-        student_count: requestedStudentCount || String(data.get('studentCount') ?? ''),
-        purpose: requestType,
-        plan_id: requestedPlan?.id ?? '',
-        plan_name: planName,
-        plan_price: planRateDescription,
-        plan_unit_price: planRateDescription,
-        plan_users: isPrimePlan ? 'Unlimited' : requestedPlan ? String(requestedUserCount) : '',
-        plan_subtotal: planEstimate ? formatPricePaise(planEstimate.subtotalPaise) : '',
-        requested_students: requestedStudentCount,
-        plan_gst: planEstimate ? formatPricePaise(planEstimate.gstPaise) : '',
-        plan_total: planTotalDescription,
-        message: String(data.get('message') ?? ''),
-      }, { publicKey })
+    const result = await sendLead({
+      // The select is disabled, so FormData leaves it out.
+      requestType,
+      institutionType: String(data.get('institutionType') ?? ''),
+      name: String(data.get('name') ?? ''),
+      school: String(data.get('school') ?? ''),
+      email: String(data.get('email') ?? ''),
+      phone,
+      studentCount: String(data.get('studentCount') ?? ''),
+      message: String(data.get('message') ?? ''),
+      requestedStudents: requestedStudentCount,
+      planId: requestedPlan?.id ?? '',
+      planName,
+      planUsers: requestedPlan && !isPrimePlan && requestedUserCount ? String(requestedUserCount) : '',
+      website: String(data.get('website') ?? ''),
+    })
+    if (result.ok) {
       setSubmissionStatus('success')
-      setSubmissionMessage('Your message was sent to the IEMS team. We’ll follow up using the contact details you provided.')
+      setSubmissionMessage(result.message)
+      setAttemptedSubmit(false)
       form.reset()
-    } catch (error) {
-      setSubmissionStatus('error')
-      setSubmissionMessage(error instanceof Error ? `We couldn't send your message: ${error.message}` : 'We couldn’t send your message. Please try again or contact the IEMS team directly.')
+      return
     }
+    const shownErrors = fields.filter((field) => result.fieldErrors[field])
+    const hiddenError = Object.keys(result.fieldErrors).some((field) => !(fields as readonly string[]).includes(field))
+    setFieldErrors(Object.fromEntries(shownErrors.map((field) => [field, result.fieldErrors[field]])))
+    setSubmissionStatus('error')
+    // An error only on a field the visitor cannot see (plan details from the page link) has nothing to highlight.
+    setSubmissionMessage(shownErrors.length === 0 && hiddenError
+      ? 'Some plan details from this page’s link were not accepted. Please open the contact form from the menu and send again.'
+      : result.message)
   }
 
   return (
@@ -181,12 +175,12 @@ function ContactForm() {
               {fieldErrors.institutionType && <small className="field-error" id="institutionType-error">{fieldErrors.institutionType}</small>}
             </label>
             <div className="form-row">
-              <label><span className="contact-label-text">Full name <b>*</b></span><input autoComplete="name" name="name" placeholder="Your name" aria-required="true" aria-invalid={Boolean(fieldErrors.name)} aria-describedby={fieldErrors.name ? 'name-error' : undefined} />{fieldErrors.name && <small className="field-error" id="name-error">{fieldErrors.name}</small>}</label>
-              <label><span className="contact-label-text">School name <b>*</b></span><input autoComplete="organization" name="school" placeholder="Your school" aria-required="true" aria-invalid={Boolean(fieldErrors.school)} aria-describedby={fieldErrors.school ? 'school-error' : undefined} />{fieldErrors.school && <small className="field-error" id="school-error">{fieldErrors.school}</small>}</label>
+              <label><span className="contact-label-text">Full name <b>*</b></span><input autoComplete="name" name="name" maxLength={200} placeholder="Your name" aria-required="true" aria-invalid={Boolean(fieldErrors.name)} aria-describedby={fieldErrors.name ? 'name-error' : undefined} />{fieldErrors.name && <small className="field-error" id="name-error">{fieldErrors.name}</small>}</label>
+              <label><span className="contact-label-text">School name <b>*</b></span><input autoComplete="organization" name="school" maxLength={200} placeholder="Your school" aria-required="true" aria-invalid={Boolean(fieldErrors.school)} aria-describedby={fieldErrors.school ? 'school-error' : undefined} />{fieldErrors.school && <small className="field-error" id="school-error">{fieldErrors.school}</small>}</label>
             </div>
             <div className="form-row">
-              <label><span className="contact-label-text">Work email <b>*</b></span><input autoComplete="email" name="email" type="email" placeholder="you@school.edu" aria-required="true" aria-invalid={Boolean(fieldErrors.email)} aria-describedby={fieldErrors.email ? 'email-error' : undefined} />{fieldErrors.email && <small className="field-error" id="email-error">{fieldErrors.email}</small>}</label>
-              <label><span className="contact-label-text">Phone number <b>*</b></span><input autoComplete="tel" name="phone" type="tel" inputMode="tel" placeholder="+91 98765 43210" aria-required="true" aria-invalid={Boolean(fieldErrors.phone)} aria-describedby={fieldErrors.phone ? 'phone-error' : undefined} title="Use 7–15 digits, with an optional country code." />{fieldErrors.phone && <small className="field-error" id="phone-error">{fieldErrors.phone}</small>}</label>
+              <label><span className="contact-label-text">Work email <b>*</b></span><input autoComplete="email" name="email" type="email" maxLength={200} placeholder="you@school.edu" aria-required="true" aria-invalid={Boolean(fieldErrors.email)} aria-describedby={fieldErrors.email ? 'email-error' : undefined} />{fieldErrors.email && <small className="field-error" id="email-error">{fieldErrors.email}</small>}</label>
+              <label><span className="contact-label-text">Phone number <b>*</b></span><input autoComplete="tel" name="phone" type="tel" maxLength={20} inputMode="tel" placeholder="+91 98765 43210" aria-required="true" aria-invalid={Boolean(fieldErrors.phone)} aria-describedby={fieldErrors.phone ? 'phone-error' : undefined} title="Use 7–15 digits, with an optional country code." />{fieldErrors.phone && <small className="field-error" id="phone-error">{fieldErrors.phone}</small>}</label>
             </div>
             <label><span className="contact-label-text">Approximate student count <b>*</b></span>
               <select name="studentCount" defaultValue={studentCountBand} aria-required="true" aria-invalid={Boolean(fieldErrors.studentCount)} aria-describedby={fieldErrors.studentCount ? 'studentCount-error' : undefined}>
@@ -200,9 +194,11 @@ function ContactForm() {
               {fieldErrors.studentCount && <small className="field-error" id="studentCount-error">{fieldErrors.studentCount}</small>}
             </label>
             {requestedStudentCount && <input type="hidden" name="requestedStudents" value={requestedStudentCount} />}
-            <label><span className="contact-label-text">Tell us what you need <b>*</b></span><textarea name="message" rows={4} placeholder="Tell us about your goals, the features you need, or your preferred way to get started." aria-required="true" aria-invalid={Boolean(fieldErrors.message)} aria-describedby={fieldErrors.message ? 'message-error' : undefined} />{fieldErrors.message && <small className="field-error" id="message-error">{fieldErrors.message}</small>}</label>
+            <label><span className="contact-label-text">Tell us what you need <b>*</b></span><textarea name="message" rows={4} maxLength={2000} placeholder="Tell us about your goals, the features you need, or your preferred way to get started." aria-required="true" aria-invalid={Boolean(fieldErrors.message)} aria-describedby={fieldErrors.message ? 'message-error' : undefined} />{fieldErrors.message && <small className="field-error" id="message-error">{fieldErrors.message}</small>}</label>
+            {/* Left empty by people; bots fill it in and the API drops their request. */}
+            <div hidden><input type="text" name="website" tabIndex={-1} autoComplete="off" /></div>
             <button type="submit" className="button button-primary button-full" disabled={submissionStatus === 'sending'}>{submissionStatus === 'sending' ? 'Sending…' : 'Send your enquiry'} <ArrowRight size={17} /></button>
-            <p className="form-privacy">Your enquiry is sent using EmailJS when service, template, and public-key settings are configured.</p>
+            <p className="form-privacy">Your enquiry goes directly to the IEMS team.</p>
           </form>
         </div>
       </div>
