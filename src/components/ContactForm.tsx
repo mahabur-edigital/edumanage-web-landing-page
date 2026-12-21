@@ -108,9 +108,14 @@ function ContactForm() {
       form.reset()
       return
     }
-    setFieldErrors(Object.fromEntries(fields.filter((field) => result.fieldErrors[field]).map((field) => [field, result.fieldErrors[field]])))
+    const shownErrors = fields.filter((field) => result.fieldErrors[field])
+    const hiddenError = Object.keys(result.fieldErrors).some((field) => !(fields as readonly string[]).includes(field))
+    setFieldErrors(Object.fromEntries(shownErrors.map((field) => [field, result.fieldErrors[field]])))
     setSubmissionStatus('error')
-    setSubmissionMessage(result.message)
+    // An error only on a field the visitor cannot see (plan details from the page link) has nothing to highlight.
+    setSubmissionMessage(shownErrors.length === 0 && hiddenError
+      ? 'Some plan details from this page’s link were not accepted. Please open the contact form from the menu and send again.'
+      : result.message)
   }
 
   return (
