@@ -48,7 +48,11 @@ export default defineConfig([
 
 The contact form sends each enquiry to the IEMS API (`POST /api/v1/public/leads`), which stores it as a lead for Super Admin and emails the team. There is nothing to configure when building.
 
-The API address is `leadApiUrl` in `src/data/siteSettings.ts`. The API only accepts the form from addresses listed in its `PUBLIC_FORM_ORIGINS` setting (`https://iems.app` and `https://www.iems.app`), so the form cannot send from `localhost` unless that address is added on the API used.
+The API address is `apiOrigin` in `src/data/siteSettings.ts` (the form and the blog share it). The API only accepts the form from addresses listed in its `PUBLIC_FORM_ORIGINS` setting (`https://iems.app` and `https://www.iems.app`), so the form cannot send from `localhost` unless that address is added on the API used.
+
+## Blog
+
+The blog's articles come from the IEMS API at run time (`GET /api/v1/public/blog/posts` and `/posts/{slug}`); they are written and published in Super Admin → Landing page → Blog. Pictures load from `/api/v1/public/blog/images/{id}` on the API, and YouTube videos play from `youtube-nocookie.com`. The API answers the blog only for the addresses in `PUBLIC_FORM_ORIGINS`, so on `localhost` the blog shows "We couldn’t load the articles" unless that address is added on the API used. A new article shows on the site within a minute (the API lets browsers keep a copy for 60 seconds).
 
 ## Public company contact settings
 

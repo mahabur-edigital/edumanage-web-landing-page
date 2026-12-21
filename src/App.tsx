@@ -7,6 +7,15 @@ import PricingPage from './pages/PricingPage'
 import WhatsAppContact from './components/WhatsAppContact'
 import MobileTabBar from './components/MobileTabBar'
 
+/** The article's address from the path, or null when it cannot be read (a broken % escape). */
+const readSlug = (part: string) => {
+  try {
+    return decodeURIComponent(part)
+  } catch {
+    return null
+  }
+}
+
 function App() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
 
@@ -24,7 +33,7 @@ function App() {
   } else if (path === '/refund-cancellation-policy') {
     page = <LegalPage documentType="refund" />
   } else if (path.startsWith('/blog/')) {
-    page = <BlogPost slug={decodeURIComponent(path.slice('/blog/'.length))} />
+    page = <BlogPost slug={readSlug(path.slice('/blog/'.length))} />
   } else {
     page = <Home />
   }
