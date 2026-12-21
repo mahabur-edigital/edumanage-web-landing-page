@@ -74,7 +74,7 @@ function Blog() {
               <div className="blog-card-content">
                 <div className="blog-card-meta"><span><Clock3 size={12} /> {post.readMinutes} min read</span><span>IEMS guide</span></div>
                 <h3><a href={`/blog/${post.slug}`}>{post.title}</a></h3>
-                <p>{post.summary}</p>
+                {post.summary && <p>{post.summary}</p>}
                 <a className="blog-read-link" href={`/blog/${post.slug}`}>Read article <ArrowRight size={14} /></a>
               </div>
             </article>

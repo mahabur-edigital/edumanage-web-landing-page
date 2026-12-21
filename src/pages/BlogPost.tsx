@@ -45,7 +45,7 @@ function BlogPost({ slug }: BlogPostProps) {
     document.title =
       loaded.state === 'ok' ? `${loaded.data.title} | IEMS` : loaded.state === 'missing' ? 'Article not found | IEMS' : 'IEMS Journal | IEMS'
     const description = document.querySelector('meta[name="description"]')
-    description?.setAttribute('content', loaded.state === 'ok' ? loaded.data.summary : DEFAULT_DESCRIPTION)
+    description?.setAttribute('content', loaded.state === 'ok' ? loaded.data.summary || DEFAULT_DESCRIPTION : DEFAULT_DESCRIPTION)
   }, [loaded])
 
   let content
@@ -79,7 +79,7 @@ function BlogPost({ slug }: BlogPostProps) {
             <a className="article-back-link" href="/blog"><ArrowLeft size={14} /> All articles</a>
             <span className="article-category">{post.topic}</span>
             <h1>{post.title}</h1>
-            <p>{post.summary}</p>
+            {post.summary && <p>{post.summary}</p>}
             <div className="article-meta"><span>IEMS editorial</span><span><Clock3 size={13} /> {post.readMinutes} min read</span></div>
           </div>
           <div className="article-cover-art" aria-hidden="true">
