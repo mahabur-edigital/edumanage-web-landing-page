@@ -8,7 +8,8 @@ export interface PostItem {
   slug: string
   title: string
   topic: string
-  summary: string
+  /** Null when the article has no summary. */
+  summary: string | null
   readMinutes: number
   coverStyle: CoverStyle
   /** A path on the API, or null when the article uses its cover style. */
@@ -37,7 +38,7 @@ const isPostItem = (value: unknown): value is PostItem => {
     isText(item.slug) &&
     isText(item.title) &&
     isText(item.topic) &&
-    isText(item.summary) &&
+    (item.summary === null || isText(item.summary)) &&
     typeof item.readMinutes === 'number' &&
     isText(item.coverStyle) &&
     COVER_STYLES.includes(item.coverStyle) &&
