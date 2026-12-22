@@ -18,6 +18,7 @@ function ContactForm() {
   const [attemptedSubmit, setAttemptedSubmit] = useState(false)
   const params = new URLSearchParams(window.location.search)
   const requestedPlanId = params.get('planId')
+  const validRequestedPlanId = pricingTerms.some((term) => term.id === requestedPlanId) || requestedPlanId === primePlan.id
   const requestedTerm = pricingTerms.find((term) => term.id === requestedPlanId)
   const isPrimePlan = requestedPlanId === primePlan.id
   const requestedPlan = requestedTerm || isPrimePlan ? requestedTerm ?? primePlan : undefined
@@ -25,20 +26,8 @@ function ContactForm() {
   const hasValidUserCount = !params.has('users')
     || (Number.isSafeInteger(userCountQuery) && userCountQuery > 0 && userCountQuery <= MAX_USER_COUNT)
   const requestedUserCount = params.has('users') ? hasValidUserCount ? userCountQuery : 0 : 1
-  const planEstimate = requestedPlan && (isPrimePlan || hasValidUserCount)
-    ? calculatePrice(isPrimePlan ? primePlan.offerPrice : requestedTerm?.offerPerUser ?? 0, isPrimePlan ? 1 : requestedUserCount)
-    : null
   const studentCountQuery = Number(params.get('students'))
   const requestedStudentCount = Number.isSafeInteger(studentCountQuery) && studentCountQuery > 0 ? String(studentCountQuery) : ''
-  const planName = isPrimePlan ? primePlan.name : requestedTerm ? `${requestedTerm.period} plan` : ''
-  const planRateDescription = requestedPlan
-    ? isPrimePlan
-      ? '₹1,00,000 + GST · unlimited users'
-      : `${formatPricePaise(Math.round((requestedTerm?.offerPerUser ?? 0) * 100))} / user / ${requestedTerm?.period ?? ''}`
-    : ''
-  const planTotalDescription = planEstimate
-    ? `${formatPricePaise(planEstimate.totalPaise)}${isPrimePlan ? ' for unlimited users' : ` for ${requestedUserCount} ${requestedUserCount === 1 ? 'user' : 'users'}`}`
-    : ''
   const studentCountBand = (() => {
     const count = Number(requestedStudentCount)
     if (!count) return ''
@@ -47,11 +36,36 @@ function ContactForm() {
     if (count <= 3000) return '1500-3000'
     return 'over-3000'
   })()
-  const requestType = params.get('purpose') === 'trial' || params.get('request') === 'trial'
+  const initialRequestType = params.get('purpose') === 'trial' || params.get('request') === 'trial'
     ? 'trial'
     : requestedPlan
       ? 'plan'
       : 'demo'
+  const [requestSelection, setRequestSelection] = useState(initialRequestType)
+  const [selectedPlanId, setSelectedPlanId] = useState(validRequestedPlanId ? requestedPlanId : '')
+  const selectedTerm = pricingTerms.find((term) => term.id === selectedPlanId)
+  const isSelectedPrimePlan = selectedPlanId === primePlan.id
+  const selectedPlan = selectedTerm || isSelectedPrimePlan ? selectedTerm ?? primePlan : undefined
+  const selectedUserCount = params.has('users') && selectedPlanId === requestedPlanId
+    ? hasValidUserCount ? requestedUserCount : 1
+    : 1
+  const selectedPlanEstimate = selectedPlan && (isSelectedPrimePlan || selectedUserCount)
+    ? calculatePrice(isSelectedPrimePlan ? primePlan.offerPrice : selectedTerm?.offerPerUser ?? 0, isSelectedPrimePlan ? 1 : selectedUserCount)
+    : null
+  const selectedPlanName = isSelectedPrimePlan
+    ? primePlan.name
+    : selectedTerm
+      ? `${selectedTerm.period} plan`
+      : ''
+  const selectedPlanRateDescription = selectedPlan
+    ? isSelectedPrimePlan
+      ? '₹1,00,000 + GST · unlimited users'
+      : `${formatPricePaise(Math.round((selectedTerm?.offerPerUser ?? 0) * 100))} / user / ${selectedTerm?.period ?? ''}`
+    : ''
+  const selectedPlanTotalDescription = selectedPlanEstimate
+    ? `${formatPricePaise(selectedPlanEstimate.totalPaise)}${isSelectedPrimePlan ? ' for unlimited users' : ` for ${selectedUserCount} ${selectedUserCount === 1 ? 'user' : 'users'}`}`
+    : ''
+  const requestType = requestSelection === 'plan' ? 'plan' : requestSelection
 
   const validateField = (field: FormField, value: string) => {
     const trimmedValue = value.trim()
@@ -86,7 +100,6 @@ function ContactForm() {
     setSubmissionStatus('sending')
     setSubmissionMessage('')
     const result = await sendLead({
-      // The select is disabled, so FormData leaves it out.
       requestType,
       institutionType: String(data.get('institutionType') ?? ''),
       name: String(data.get('name') ?? ''),
@@ -96,9 +109,9 @@ function ContactForm() {
       studentCount: String(data.get('studentCount') ?? ''),
       message: String(data.get('message') ?? ''),
       requestedStudents: requestedStudentCount,
-      planId: requestedPlan?.id ?? '',
-      planName,
-      planUsers: requestedPlan && !isPrimePlan && requestedUserCount ? String(requestedUserCount) : '',
+      planId: selectedPlan?.id ?? '',
+      planName: selectedPlanName,
+      planUsers: selectedPlan && !isSelectedPrimePlan ? String(selectedUserCount) : '',
       website: String(data.get('website') ?? ''),
     })
     if (result.ok) {
@@ -140,10 +153,10 @@ function ContactForm() {
         <div className="contact-card">
           <div className="contact-card-heading"><div><span className="section-kicker">CONTACT IEMS</span><h3>How can we help?</h3></div><span className="form-mark"><ArrowRight size={19} /></span></div>
           {submissionStatus !== 'idle' && <div className={`form-feedback form-feedback-${submissionStatus}`} role={submissionStatus === 'sending' ? 'status' : submissionStatus === 'error' ? 'alert' : 'status'}>{submissionStatus === 'success' && <CheckCircle2 size={18} />}<span>{submissionStatus === 'sending' ? 'Sending your message…' : submissionMessage}</span></div>}
-          {requestedPlan && (
+          {selectedPlan && (
             <div className="selected-plan-summary" aria-label="Selected plan">
               <span className="selected-plan-check"><CheckCircle2 size={16} /></span>
-              <div><small>PLAN YOU SELECTED</small><b>{planName} · {planRateDescription}</b><span>{planEstimate ? `${GST_RATE_PERCENT}% GST · ${formatPricePaise(planEstimate.gstPaise)} GST · Estimated total ${planTotalDescription}` : planTotalDescription || 'Choose a valid user count to calculate your estimate.'}</span><em>Full Pro access included</em></div>
+              <div><small>PLAN YOU SELECTED</small><b>{selectedPlanName} · {selectedPlanRateDescription}</b><span>{selectedPlanEstimate ? `${GST_RATE_PERCENT}% GST · ${formatPricePaise(selectedPlanEstimate.gstPaise)} GST · Estimated total ${selectedPlanTotalDescription}` : selectedPlanTotalDescription}</span><em>Full Pro access included</em></div>
             </div>
           )}
           <form noValidate onSubmit={handleSubmit} onChange={(event) => {
@@ -157,11 +170,27 @@ function ContactForm() {
             }
           }}>
             <label><span className="contact-label-text">What are you looking for? <b>*</b></span>
-              <select name="requestType" value={requestType} disabled>
+              <select
+                name="requestType"
+                value={requestSelection === 'plan' ? `plan:${selectedPlanId}` : requestSelection}
+                onChange={(event) => {
+                  const value = event.target.value
+                  if (value.startsWith('plan:')) {
+                    setSelectedPlanId(value.slice('plan:'.length))
+                    setRequestSelection('plan')
+                  } else {
+                    setRequestSelection(value)
+                    setSelectedPlanId('')
+                  }
+                }}
+              >
                 <option value="trial">7-day full-access free trial</option>
                 <option value="demo">Product demo</option>
                 <option value="pricing">Pricing conversation</option>
-                <option value="plan">Selected plan enquiry</option>
+                {pricingTerms.map((term) => (
+                  <option key={term.id} value={`plan:${term.id}`}>{term.period} plan</option>
+                ))}
+                <option value={`plan:${primePlan.id}`}>{primePlan.name}</option>
               </select>
             </label>
             <label><span className="contact-label-text">Institution type <b>*</b></span>
